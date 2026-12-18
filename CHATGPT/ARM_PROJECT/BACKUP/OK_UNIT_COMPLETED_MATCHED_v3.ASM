@@ -1,10 +1,10 @@
-; OK_UNIT - ОБНОВЕН ; ARM_UNIT.ASM
+; OK_UNIT - РћР‘РќРћР’Р•Рќ ; ARM_UNIT.ASM
 
-; 16.3.1996 arm_unit   улеснения за връзка с Паскал-юнита
+; 16.3.1996 arm_unit   СѓР»РµСЃРЅРµРЅРёСЏ Р·Р° РІСЂСЉР·РєР° СЃ РџР°СЃРєР°Р»-СЋРЅРёС‚Р°
 ;
-; добавени - share_arch,  share_archive
+; РґРѕР±Р°РІРµРЅРё - share_arch,  share_archive
 ;
-; добавени - count_bits,  arm_flags
+; РґРѕР±Р°РІРµРЅРё - count_bits,  arm_flags
 ;
 
 unitable:
@@ -51,13 +51,13 @@ Arm_Flags:
 
 
 
-; преброяване на битовете в единица в област от паметта
+; РїСЂРµР±СЂРѕСЏРІР°РЅРµ РЅР° Р±РёС‚РѕРІРµС‚Рµ РІ РµРґРёРЅРёС†Р° РІ РѕР±Р»Р°СЃС‚ РѕС‚ РїР°РјРµС‚С‚Р°
 ;
-;     ds:si  адрес на буфер
-;     cx     размер на буфера в байтове
-;     dx:di  брояч преди повикване
+;     ds:si  Р°РґСЂРµСЃ РЅР° Р±СѓС„РµСЂ
+;     cx     СЂР°Р·РјРµСЂ РЅР° Р±СѓС„РµСЂР° РІ Р±Р°Р№С‚РѕРІРµ
+;     dx:di  Р±СЂРѕСЏС‡ РїСЂРµРґРё РїРѕРІРёРєРІР°РЅРµ
 ;
-;     dx:ax  брояча след повикване
+;     dx:ax  Р±СЂРѕСЏС‡Р° СЃР»РµРґ РїРѕРІРёРєРІР°РЅРµ
 count_free:
   SHR   CX,1          ; 24D2  D1 E9
   JNC   cnt_lp        ; 24D4  73 05
@@ -76,7 +76,7 @@ cnt_lp2:
   XCHG  AX,DI         ; 24E4  97
   RET                 ; 24E5  C3
 
-cnt_lp1:  ; БРОЕНЕ
+cnt_lp1:  ; Р‘Р РћР•РќР•
   INC   DI            ; 24E6  47
   JNZ   cnt_lp2       ; 24E7  75 F3
   INC   DX            ; 24E9  42
@@ -258,7 +258,7 @@ no_er_intro:
 
 
 
-; --- ВЪЗСТАНОВЕН ТЕКСТ ОТ ARM_UNIT.ASM: adj_ss .. scan_pars ---
+; --- Р’РЄР—РЎРўРђРќРћР’Р•Рќ РўР•РљРЎРў РћРў ARM_UNIT.ASM: adj_ss .. scan_pars ---
 adj_ss:
      xor     di,di
      mov     ds,di
@@ -283,8 +283,8 @@ adj_ss:
      mov     sp,stack_size
 stack_offs   = $-2
      sti
-                ; копиране на параметрите
-                ; в собствения стек
+                ; РєРѕРїРёСЂР°РЅРµ РЅР° РїР°СЂР°РјРµС‚СЂРёС‚Рµ
+                ; РІ СЃРѕР±СЃС‚РІРµРЅРёСЏ СЃС‚РµРє
      les     cx,[di].dword1+8
      push    es
      push    cx
@@ -727,53 +727,53 @@ pushelofs:
   RETF  10h            ; 287F  CA 10 00
 
 
-; adj_ss       = 25E3h ; ОТ (ARM_UNIT.ASM) /
-; busy         = 2677h ; ОТ (ARM_UNIT.ASM) /
-; busy_loop    = 267Ah ; ОТ (ARM_UNIT.ASM) /
-; int24_handl  = 2683h ; ОТ (ARM_UNIT.ASM) /
-; ign_break    = 2696h ; ОТ (ARM_UNIT.ASM) /
-; scan_pars    = 2697h ; ОТ (ARM_UNIT.ASM) /
+; adj_ss       = 25E3h ; РћРў (ARM_UNIT.ASM) /
+; busy         = 2677h ; РћРў (ARM_UNIT.ASM) /
+; busy_loop    = 267Ah ; РћРў (ARM_UNIT.ASM) /
+; int24_handl  = 2683h ; РћРў (ARM_UNIT.ASM) /
+; ign_break    = 2696h ; РћРў (ARM_UNIT.ASM) /
+; scan_pars    = 2697h ; РћРў (ARM_UNIT.ASM) /
 ; 
-; stack_offs   = 2616h ; ОТ (ARM_UNIT.ASM) /
-; old_ss       = 2635h ; ОТ (ARM_UNIT.ASM) /
-; old_sp       = 263Ah ; ОТ (ARM_UNIT.ASM) /
-; ex_i         = 266Ah ; ОТ (ARM_UNIT.ASM) /
+; stack_offs   = 2616h ; РћРў (ARM_UNIT.ASM) /
+; old_ss       = 2635h ; РћРў (ARM_UNIT.ASM) /
+; old_sp       = 263Ah ; РћРў (ARM_UNIT.ASM) /
+; ex_i         = 266Ah ; РћРў (ARM_UNIT.ASM) /
 
-; Допълнителни адресни съответствия — извлечени от кода и сверени с ARM_R.COM:
-; or_mem       = 2787h ; ОТ (ARM_UNIT.ASM) /
-; skip_or1     = 2793h ; ОТ (ARM_UNIT.ASM) /
-; skip_or2     = 2795h ; ОТ (ARM_UNIT.ASM) /
-; or_end       = 279Ch ; ОТ (ARM_UNIT.ASM) /
-; NOT_mem      = 279Eh ; ОТ (ARM_UNIT.ASM) /
-; skip_NoT1    = 27A9h ; ОТ (ARM_UNIT.ASM) /
-; skip_NoT2    = 27ABh ; ОТ (ARM_UNIT.ASM) /
-; NoT_end      = 27B1h ; ОТ (ARM_UNIT.ASM) /
+; Р”РѕРїСЉР»РЅРёС‚РµР»РЅРё Р°РґСЂРµСЃРЅРё СЃСЉРѕС‚РІРµС‚СЃС‚РІРёСЏ вЂ” РёР·РІР»РµС‡РµРЅРё РѕС‚ РєРѕРґР° Рё СЃРІРµСЂРµРЅРё СЃ ARM_R.COM:
+; or_mem       = 2787h ; РћРў (ARM_UNIT.ASM) /
+; skip_or1     = 2793h ; РћРў (ARM_UNIT.ASM) /
+; skip_or2     = 2795h ; РћРў (ARM_UNIT.ASM) /
+; or_end       = 279Ch ; РћРў (ARM_UNIT.ASM) /
+; NOT_mem      = 279Eh ; РћРў (ARM_UNIT.ASM) /
+; skip_NoT1    = 27A9h ; РћРў (ARM_UNIT.ASM) /
+; skip_NoT2    = 27ABh ; РћРў (ARM_UNIT.ASM) /
+; NoT_end      = 27B1h ; РћРў (ARM_UNIT.ASM) /
 
-; UNITABLE — адресни съответствия от 27 WORD записа (проверени по ARM_R.COM):
-; get_status    = 208Bh ; ОТ (ARM_UNIT.ASM) / UNITABLE[00h] ; външна цел извън ARM_UNIT
-; assignarchive = 24F2h ; ОТ (ARM_UNIT.ASM) / UNITABLE[01h]
-; assignarch    = 24EDh ; ОТ (ARM_UNIT.ASM) / UNITABLE[02h]
-; make_dsc      = 27B3h ; ОТ (ARM_UNIT.ASM) / UNITABLE[03h]
-; file_num?     = 27C2h ; ОТ (ARM_UNIT.ASM) / UNITABLE[04h]
-; all_files_info= 27E4h ; ОТ (ARM_UNIT.ASM) / UNITABLE[05h]
-; readelm       = 2808h ; ОТ (ARM_UNIT.ASM) / UNITABLE[06h]
-; writelm       = 27F8h ; ОТ (ARM_UNIT.ASM) / UNITABLE[07h]
-; byte_scan     = 26C1h ; ОТ (ARM_UNIT.ASM) / UNITABLE[08h]
-; word_scan     = 26D3h ; ОТ (ARM_UNIT.ASM) / UNITABLE[09h]
-; byte_fill     = 26DEh ; ОТ (ARM_UNIT.ASM) / UNITABLE[0Ah]
-; word_fill     = 2768h ; ОТ (ARM_UNIT.ASM) / UNITABLE[0Bh]
-; getlen1       = 2516h ; ОТ (ARM_UNIT.ASM) / UNITABLE[0Ch]
-; setlen1       = 2515h ; ОТ (ARM_UNIT.ASM) / UNITABLE[0Dh]
-; movemem_dn    = 273Dh ; ОТ (ARM_UNIT.ASM) / UNITABLE[0Eh]
-; movemem_up    = 2748h ; ОТ (ARM_UNIT.ASM) / UNITABLE[0Fh]
-; swapmem       = 2701h ; ОТ (ARM_UNIT.ASM) / UNITABLE[10h]
-; compare_mem   = 271Eh ; ОТ (ARM_UNIT.ASM) / UNITABLE[11h]
-; defdom1       = 2826h ; ОТ (ARM_UNIT.ASM) / UNITABLE[12h]
-; mergedomf     = 2851h ; ОТ (ARM_UNIT.ASM) / UNITABLE[13h]
-; upcase_it     = 2735h ; ОТ (ARM_UNIT.ASM) / UNITABLE[14h]
-; defdom2       = 283Bh ; ОТ (ARM_UNIT.ASM) / UNITABLE[15h]
-; insrtelm      = 27F5h ; ОТ (ARM_UNIT.ASM) / UNITABLE[16h]
-; share_archive = 24F1h ; ОТ (ARM_UNIT.ASM) / UNITABLE[17h]
-; share_arch    = 24ECh ; ОТ (ARM_UNIT.ASM) / UNITABLE[18h]
-; count_bits    = 275Eh ; ОТ (ARM_UNIT.ASM) / UNITABLE[19h]
-; ArM_Flags     = 24B3h ; ОТ (ARM_UNIT.ASM) / UNITABLE[1Ah]
+; UNITABLE вЂ” Р°РґСЂРµСЃРЅРё СЃСЉРѕС‚РІРµС‚СЃС‚РІРёСЏ РѕС‚ 27 WORD Р·Р°РїРёСЃР° (РїСЂРѕРІРµСЂРµРЅРё РїРѕ ARM_R.COM):
+; get_status    = 208Bh ; РћРў (ARM_UNIT.ASM) / UNITABLE[00h] ; РІСЉРЅС€РЅР° С†РµР» РёР·РІСЉРЅ ARM_UNIT
+; assignarchive = 24F2h ; РћРў (ARM_UNIT.ASM) / UNITABLE[01h]
+; assignarch    = 24EDh ; РћРў (ARM_UNIT.ASM) / UNITABLE[02h]
+; make_dsc      = 27B3h ; РћРў (ARM_UNIT.ASM) / UNITABLE[03h]
+; file_num?     = 27C2h ; РћРў (ARM_UNIT.ASM) / UNITABLE[04h]
+; all_files_info= 27E4h ; РћРў (ARM_UNIT.ASM) / UNITABLE[05h]
+; readelm       = 2808h ; РћРў (ARM_UNIT.ASM) / UNITABLE[06h]
+; writelm       = 27F8h ; РћРў (ARM_UNIT.ASM) / UNITABLE[07h]
+; byte_scan     = 26C1h ; РћРў (ARM_UNIT.ASM) / UNITABLE[08h]
+; word_scan     = 26D3h ; РћРў (ARM_UNIT.ASM) / UNITABLE[09h]
+; byte_fill     = 26DEh ; РћРў (ARM_UNIT.ASM) / UNITABLE[0Ah]
+; word_fill     = 2768h ; РћРў (ARM_UNIT.ASM) / UNITABLE[0Bh]
+; getlen1       = 2516h ; РћРў (ARM_UNIT.ASM) / UNITABLE[0Ch]
+; setlen1       = 2515h ; РћРў (ARM_UNIT.ASM) / UNITABLE[0Dh]
+; movemem_dn    = 273Dh ; РћРў (ARM_UNIT.ASM) / UNITABLE[0Eh]
+; movemem_up    = 2748h ; РћРў (ARM_UNIT.ASM) / UNITABLE[0Fh]
+; swapmem       = 2701h ; РћРў (ARM_UNIT.ASM) / UNITABLE[10h]
+; compare_mem   = 271Eh ; РћРў (ARM_UNIT.ASM) / UNITABLE[11h]
+; defdom1       = 2826h ; РћРў (ARM_UNIT.ASM) / UNITABLE[12h]
+; mergedomf     = 2851h ; РћРў (ARM_UNIT.ASM) / UNITABLE[13h]
+; upcase_it     = 2735h ; РћРў (ARM_UNIT.ASM) / UNITABLE[14h]
+; defdom2       = 283Bh ; РћРў (ARM_UNIT.ASM) / UNITABLE[15h]
+; insrtelm      = 27F5h ; РћРў (ARM_UNIT.ASM) / UNITABLE[16h]
+; share_archive = 24F1h ; РћРў (ARM_UNIT.ASM) / UNITABLE[17h]
+; share_arch    = 24ECh ; РћРў (ARM_UNIT.ASM) / UNITABLE[18h]
+; count_bits    = 275Eh ; РћРў (ARM_UNIT.ASM) / UNITABLE[19h]
+; ArM_Flags     = 24B3h ; РћРў (ARM_UNIT.ASM) / UNITABLE[1Ah]

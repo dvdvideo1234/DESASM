@@ -1,7 +1,7 @@
-; arm_dom.asm -  ° ¡®²  ± ®¡« ±²¨
+; arm_dom.asm -  Ñ€Ð°Ð±Ð¾Ñ‚Ð° Ñ Ð¾Ð±Ð»Ð°ÑÑ‚Ð¸
 ; 6/01/1995
 
-; ®±¢®¡®¦¤ ¢ ­¥ ­  ¥«¥¬¥­² ®² ±¯¨±ºª  ­  ®¡« ±²¨²¥
+; Ð¾ÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°Ð²Ð°Ð½Ðµ Ð½Ð° ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚ Ð¾Ñ‚ ÑÐ¿Ð¸ÑÑŠÐºÐ° Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚Ð¸Ñ‚Ðµ
 ;
 release_dom:
      push    si         ; release dom_item in memory
@@ -12,7 +12,7 @@ release_dom:
 domf_ex:
      ret
 
-;time record in files  {¯ ª¥²¨° ­¥ ­  ¢°¥¬¥²®}
+;time record in files  {Ð¿Ð°ÐºÐµÑ‚Ð¸Ñ€Ð°Ð½Ðµ Ð½Ð° Ð²Ñ€ÐµÐ¼ÐµÑ‚Ð¾}
 ;
 ful_time:
      call    date?
@@ -20,7 +20,7 @@ ful_time:
      call    time?
      pop     dx
      retf
-; ¢§¥¬ ­¥ ­  ¤ ² ²  ª ²® ¯ ª¥²¨° ­  ¤³¬ 
+; Ð²Ð·ÐµÐ¼Ð°Ð½Ðµ Ð½Ð° Ð´Ð°Ñ‚Ð°Ñ‚Ð° ÐºÐ°Ñ‚Ð¾ Ð¿Ð°ÐºÐµÑ‚Ð¸Ñ€Ð°Ð½Ð° Ð´ÑƒÐ¼Ð°
 ;
 date?:
      mov     ah,2ah
@@ -30,7 +30,7 @@ date?:
      sub     ax,1980
      jmp     short tm_dt
 
-; ¢§¥¬ ­¥ ­  · ±  ª ²® ¯ ª¥²¨° ­  ¤³¬ 
+; Ð²Ð·ÐµÐ¼Ð°Ð½Ðµ Ð½Ð° Ñ‡Ð°ÑÐ° ÐºÐ°Ñ‚Ð¾ Ð¿Ð°ÐºÐµÑ‚Ð¸Ñ€Ð°Ð½Ð° Ð´ÑƒÐ¼Ð°
 ;
 time?:
      mov     ah,2ch
@@ -64,19 +64,19 @@ erase_dom:
      mov     cl,0
      jmp     short domfd
 
-; ¯°¥¤¥´¨­¨° ­¥ ­  ®¡« ±²
+; Ð¿Ñ€ÐµÐ´ÐµÑ„Ð¸Ð½Ð¸Ñ€Ð°Ð½Ðµ Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚
 ;
 redefine:
      call    erase_dom?
      jc      domf_ex
 
-; ¤¥´¨­¨° ­¥ ­  ®¡« ±² ± ¤ ¤¥­ ° §¬¥° ¥«¥¬¥­²¨
+; Ð´ÐµÑ„Ð¸Ð½Ð¸Ñ€Ð°Ð½Ðµ Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚ Ñ Ð´Ð°Ð´ÐµÐ½ Ñ€Ð°Ð·Ð¼ÐµÑ€ ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¸
 ;
 define_dom:
      mov     cl,[bp].dword3
      db      0bfh       ; mov di,#
 
-; ° §¬¥° ­  ¥«¥¬¥­²¨²¥ ®² ®¡« ±²² 
+; Ñ€Ð°Ð·Ð¼ÐµÑ€ Ð½Ð° ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¸Ñ‚Ðµ Ð¾Ñ‚ Ð¾Ð±Ð»Ð°ÑÑ‚Ñ‚Ð°
 ;
 test_dom:
      mov     cl,-1
@@ -89,7 +89,7 @@ domf4_6:
      xor     ah,ah
 defdfz:
      mov     al,defdom_cod
-     pop     si         ; ¢§¥¬ ­¥ ­  ¢º§¢° ²¥­  ¤°¥± - ªº±
+     pop     si         ; Ð²Ð·ÐµÐ¼Ð°Ð½Ðµ Ð½Ð° Ð²ÑŠÐ·Ð²Ñ€Ð°Ñ‚ÐµÐ½ Ð°Ð´Ñ€ÐµÑ - ÐºÑŠÑ
      push    dx         ; nil
      push    bx         ;
      push    es
@@ -97,47 +97,47 @@ defdfz:
      xchg    ax,cx
      cbw
      cwd
-     push    dx         ; ¤º«¦¨­  ­  ¥«¥¬¥­²
+     push    dx         ; Ð´ÑŠÐ»Ð¶Ð¸Ð½Ð° Ð½Ð° ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚
      push    ax         ;
      xchg    ax,cx
-     push    cs         ; ª®¤®¢ ±¥£¬¥­² ¢ ±²¥ª 
-     push    si         ; ¢º§¢° ²¥­  ¤°¥± ¢ ±²¥ª   - ¤º«º£
+     push    cs         ; ÐºÐ¾Ð´Ð¾Ð² ÑÐµÐ³Ð¼ÐµÐ½Ñ‚ Ð² ÑÑ‚ÐµÐºÐ°
+     push    si         ; Ð²ÑŠÐ·Ð²Ñ€Ð°Ñ‚ÐµÐ½ Ð°Ð´Ñ€ÐµÑ Ð² ÑÑ‚ÐµÐºÐ°  - Ð´ÑŠÐ»ÑŠÐ³
      jmp     intro
 
-; ¯°®¶¥¤³°  §  ¨§¯º«­¿¢ ­¥ ­  ´³­ª¶¨¨²¥ ­ ¤ ®¡« ±²¨
+; Ð¿Ñ€Ð¾Ñ†ÐµÐ´ÑƒÑ€Ð° Ð·Ð° Ð¸Ð·Ð¿ÑŠÐ»Ð½ÑÐ²Ð°Ð½Ðµ Ð½Ð° Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¸Ñ‚Ðµ Ð½Ð°Ð´ Ð¾Ð±Ð»Ð°ÑÑ‚Ð¸
 ;
 defdom:
-     call    find_opt   ; ²º°±¥­¥ ­  ¯°¨¥¬­¨ª 
+     call    find_opt   ; Ñ‚ÑŠÑ€ÑÐµÐ½Ðµ Ð½Ð° Ð¿Ñ€Ð¸ÐµÐ¼Ð½Ð¸ÐºÐ°
      jc      deld_ex
 
-     les     ax,[bp].dword3     ; ­®¢  ¤º«¦¨­  ­  ¥«¥¬¥­² ?
+     les     ax,[bp].dword3     ; Ð½Ð¾Ð²Ð° Ð´ÑŠÐ»Ð¶Ð¸Ð½Ð° Ð½Ð° ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚ ?
      mov     dx,es
-     dwinc                      ; ¯«¾± 1
+     dwinc                      ; Ð¿Ð»ÑŽÑ 1
      or      dx,dx
      jne     setelsize
      cmp     ax,128             ; >= 128
-     jbe     f_dom              ; ­¥
+     jbe     f_dom              ; Ð½Ðµ
 setelsize:
-     mov     ax,7               ; ¤º«¦¨­  ¯® ¯®¤° §¡¨° ­¥
+     mov     ax,7               ; Ð´ÑŠÐ»Ð¶Ð¸Ð½Ð° Ð¿Ð¾ Ð¿Ð¾Ð´Ñ€Ð°Ð·Ð±Ð¸Ñ€Ð°Ð½Ðµ
 f_dom:
-     cmp     al,1               ; <= 1  ²¥±²¢ ­¥/²°¨¥­¥ ­  ®¡« ±²
+     cmp     al,1               ; <= 1  Ñ‚ÐµÑÑ‚Ð²Ð°Ð½Ðµ/Ñ‚Ñ€Ð¸ÐµÐ½Ðµ Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚
      mov     cx,ax
-     jbe     f_dom2             ; ¤ 
-     mov     al,2               ; ¨­ ·¥ 2
-     mov     ch,80h             ; ¥¢¥­²³ «­® ±º§¤ ¢ ­¥ ­  ®¡« ±²
+     jbe     f_dom2             ; Ð´Ð°
+     mov     al,2               ; Ð¸Ð½Ð°Ñ‡Ðµ 2
+     mov     ch,80h             ; ÐµÐ²ÐµÐ½Ñ‚ÑƒÐ°Ð»Ð½Ð¾ ÑÑŠÐ·Ð´Ð°Ð²Ð°Ð½Ðµ Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚
 f_dom2:
      shl     ax,1       ; index to a domfunc
      mov     [bp+2].dword3,ax
      mov     al,cl      ; al = new size
 
-     mov     di,[bp+2].dword1   ; ¨§²®·­¨ª ?
+     mov     di,[bp+2].dword1   ; Ð¸Ð·Ñ‚Ð¾Ñ‡Ð½Ð¸Ðº ?
      or      di,[bp].dword1     ;
      je      f_dom3
-     inc     ah         ;=1     ; ´« £, ·¥ ¨¬  ¨§²®·­¨ª
+     inc     ah         ;=1     ; Ñ„Ð»Ð°Ð³, Ñ‡Ðµ Ð¸Ð¼Ð° Ð¸Ð·Ñ‚Ð¾Ñ‡Ð½Ð¸Ðº
 f_dom3:
-     mov     [bp].dword3,ax     ; °¥£¨±²°¨° ­¥
+     mov     [bp].dword3,ax     ; Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð¸Ñ€Ð°Ð½Ðµ
 
-     les     di,[bp].dword2     ;  ¤°¥± ­  ®¯¨± ²¥«
+     les     di,[bp].dword2     ; Ð°Ð´Ñ€ÐµÑ Ð½Ð° Ð¾Ð¿Ð¸ÑÐ°Ñ‚ÐµÐ»
      call    find_domz
      mov     cx,di
      jcxz    f_dom4
@@ -145,10 +145,10 @@ f_dom3:
 f_dom4:
      mov     cx,[bp].dword3
      dec     ch
-     je      movdomfuncs        ; ¤¢³®¡« ±²­¨ ®¯¥° ¶¨¨
+     je      movdomfuncs        ; Ð´Ð²ÑƒÐ¾Ð±Ð»Ð°ÑÑ‚Ð½Ð¸ Ð¾Ð¿ÐµÑ€Ð°Ñ†Ð¸Ð¸
      dec     cl
      jc      get_stat
-     je      del_dom            ; ¨§²°¨¢ ­¥ ­  ®¡« ±²
+     je      del_dom            ; Ð¸Ð·Ñ‚Ñ€Ð¸Ð²Ð°Ð½Ðµ Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚
 testdomain:
      mov     al,[bx].tp_sizel
      dec     ax
@@ -158,10 +158,10 @@ testdomain:
 del_dom:
      les     cx,[bx].tp_selfp
      push    es         ; start index block number
-     push    cx         ; ¡«®ª-®¯¨± ²¥« ­  ¨­¤¥ª± §  ®¡« ±²² 
+     push    cx         ; Ð±Ð»Ð¾Ðº-Ð¾Ð¿Ð¸ÑÐ°Ñ‚ÐµÐ» Ð½Ð° Ð¸Ð½Ð´ÐµÐºÑ Ð·Ð° Ð¾Ð±Ð»Ð°ÑÑ‚Ñ‚Ð°
      les     cx,[bx].tp_sublv
      push    es         ; same of the sublevel
-     push    cx         ; ¡«®ª-®¯¨± ²¥« ­  ¨­¤¥ª± §  ¯°¥¯º«¢ ­¥²®
+     push    cx         ; Ð±Ð»Ð¾Ðº-Ð¾Ð¿Ð¸ÑÐ°Ñ‚ÐµÐ» Ð½Ð° Ð¸Ð½Ð´ÐµÐºÑ Ð·Ð° Ð¿Ñ€ÐµÐ¿ÑŠÐ»Ð²Ð°Ð½ÐµÑ‚Ð¾
      mov     ax,[bx].item_key   ; low word of domnum
      call    deldomel   ;
      jc      deld_ex
@@ -171,7 +171,7 @@ del_dom:
      pop     ax
      pop     dx
      call    del_index
-     call    flush_file ; °¥£¨±²°¨° ­¥ ­  ®±¢®¡®¤¥­¨²¥ ¡«®ª®¢¥ ¢ ¡¨²¬ ¯¨²¥
+     call    flush_file ; Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð¸Ñ€Ð°Ð½Ðµ Ð½Ð° Ð¾ÑÐ²Ð¾Ð±Ð¾Ð´ÐµÐ½Ð¸Ñ‚Ðµ Ð±Ð»Ð¾ÐºÐ¾Ð²Ðµ Ð² Ð±Ð¸Ñ‚Ð¼Ð°Ð¿Ð¸Ñ‚Ðµ
 deld_ex:
      stc
 check_err:
@@ -190,7 +190,7 @@ ex_stat:
      ret
 
 movdomfuncs:
-     call    testdomain ; ° §¬¥° ­  ¥«¥¬¥­²  ?
+     call    testdomain ; Ñ€Ð°Ð·Ð¼ÐµÑ€ Ð½Ð° ÐµÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð° ?
      jnc     movdomf1
      call    get_stat
      jc      ex_stat    ; if no err then ax := 0
@@ -360,7 +360,7 @@ condense_par:                   ; other ? may be
      call    domf4_6    ; move domain in same file
      jmp     deld_ex
 
-; ²º°±¥­¥ ­  ®¡« ±² ¡¥§ ±º§¤ ¢ ­¥
+; Ñ‚ÑŠÑ€ÑÐµÐ½Ðµ Ð½Ð° Ð¾Ð±Ð»Ð°ÑÑ‚ Ð±ÐµÐ· ÑÑŠÐ·Ð´Ð°Ð²Ð°Ð½Ðµ
 ;
 find_domr:
      mov     ch,0
@@ -506,7 +506,7 @@ read_main_ind?:
      jne     not_arm
      or      dx,dx
      jne     main_ind?
-     cmp     ax,blk_len*3       ; ArM- °µ¨¢¨²¥ ±  ¯®­¥ (1536) ¡ ©²  ¨«¨ (0)
+     cmp     ax,blk_len*3       ; ArM-Ð°Ñ€Ñ…Ð¸Ð²Ð¸Ñ‚Ðµ ÑÐ° Ð¿Ð¾Ð½Ðµ (1536) Ð±Ð°Ð¹Ñ‚Ð° Ð¸Ð»Ð¸ (0)
      jb      not_arm
 main_ind?:
      call    block1
@@ -525,7 +525,7 @@ read_main_ind:
      call    make_index?
      jmp     short  main_ind_exist?
 
-; ¯°®¶¥¤³°  - ¯°®¢¥°ª  §  ª®°¥ª²­®±² ­  ARM  °µ¨¢
+; Ð¿Ñ€Ð¾Ñ†ÐµÐ´ÑƒÑ€Ð° - Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð·Ð° ÐºÐ¾Ñ€ÐµÐºÑ‚Ð½Ð¾ÑÑ‚ Ð½Ð° ARM Ð°Ñ€Ñ…Ð¸Ð²
 ;
 chk_sum:
      mov     cx,255
@@ -555,7 +555,7 @@ make_dom_list:
      call    init_list
      dw      dom_bufs,-tp_bodysz,temp
 ;
-; ¯°®¶¥¤³°  §  ­ · «­® ³±² ­®¢¿¢ ­¥ ­  ±¯¨±ºª
+; Ð¿Ñ€Ð¾Ñ†ÐµÐ´ÑƒÑ€Ð° Ð·Ð° Ð½Ð°Ñ‡Ð°Ð»Ð½Ð¾ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÑÐ²Ð°Ð½Ðµ Ð½Ð° ÑÐ¿Ð¸ÑÑŠÐº
 ;
 init_list:
      pop     di
@@ -573,7 +573,7 @@ plusbuf:
      mov     [di],ax
      ret
 
-; ¡°®© ­  ¡«®ª®¢¥²¥ ¢º¢ ´ ©«
+; Ð±Ñ€Ð¾Ð¹ Ð½Ð° Ð±Ð»Ð¾ÐºÐ¾Ð²ÐµÑ‚Ðµ Ð²ÑŠÐ² Ñ„Ð°Ð¹Ð»
 ;
 blocks:
      mov     bx,offset carry_z
@@ -621,7 +621,7 @@ set_key:
 no_buf:
      pop     cx
 del_dom_list:
-             ; ®±¢®¡®¦¤ ¢ ­¥ ­  ¡³´¥°¨²¥, § ¥²¨ ®²  ª²¨¢­¨ ®¡« ±²¨
+             ; Ð¾ÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°Ð²Ð°Ð½Ðµ Ð½Ð° Ð±ÑƒÑ„ÐµÑ€Ð¸Ñ‚Ðµ, Ð·Ð°ÐµÑ‚Ð¸ Ð¾Ñ‚ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¸ Ð¾Ð±Ð»Ð°ÑÑ‚Ð¸
      pushf
      mov     cx,[si].dom_root
      jcxz    ex_del_dom

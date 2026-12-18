@@ -1,8 +1,8 @@
 ; OK_FUNC.ASM
 ; Verified listing for the multiple-read / multiple-write support path
 ; Sources:
-;   ARM_FUNS.ASM — original labels, declarations, and procedure comments
-;   ARM_R.COM    — machine-code addresses, bytes, and decoded instructions
+;   ARM_FUNS.ASM â€” original labels, declarations, and procedure comments
+;   ARM_R.COM    â€” machine-code addresses, bytes, and decoded instructions
 ; Scope of this first verified section: CS:21D5h through CS:247Ah
 ; This is not yet the complete ARM_FUNS.ASM reconstruction.
 ; Labels are retained from ARM_FUNS.ASM and placed at COM-verified addresses.
@@ -23,7 +23,7 @@
 ;   buf_posi       = BP-26h
 ;   elem_len       = BP-2Ah  (DWORD confirmed by COM)
 ;
-; Tentative grouping only — not a proven structure declaration:
+; Tentative grouping only â€” not a proven structure declaration:
 ;   CBB_REC?1 = local working area [BP-2Ah .. BP-02h]
 ;   ascending address order:
 ;     BP-2Ah  elem_len
@@ -37,7 +37,7 @@
 ;
 
 write_mul:
-21D5  c4 5e 0c                 les    bx,DWORD PTR [bp+0xc]   ; write multiple — Wmulty_cod = 25
+21D5  c4 5e 0c                 les    bx,DWORD PTR [bp+0xc]   ; write multiple â€” Wmulty_cod = 25
 21D8  e8 8f 00                 call   0x226a
 21DB  bf 0c 00                 mov    di,0xc
 21DE  e8 92 f7                 call   0x1973
@@ -130,7 +130,7 @@ offset_calc:
 2299  2b 52 f0                 sub    dx,WORD PTR [bp+si-0x10]
 229C  c3                       ret
 read_mult:
-229D  c4 5e 0c                 les    bx,DWORD PTR [bp+0xc]   ; read multiple — Rmulty_cod = 24
+229D  c4 5e 0c                 les    bx,DWORD PTR [bp+0xc]   ; read multiple â€” Rmulty_cod = 24
 22A0  26 8b 47 0c              mov    ax,WORD PTR es:[bx+0xc]
 22A4  26 89 47 0e              mov    WORD PTR es:[bx+0xe],ax
 22A8  26 c7 47 02 00 00        mov    WORD PTR es:[bx+0x2],0x0
@@ -393,4 +393,4 @@ rw_cbb:
 2479  5d                       pop    bp
 247A  c2 0c 00                 ret    0xc
 
-; END OF VERIFIED SECTION — next continuation begins after CS:247Ah.
+; END OF VERIFIED SECTION â€” next continuation begins after CS:247Ah.

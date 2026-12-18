@@ -1,10 +1,10 @@
-; OK_UNIT - Œ¡ÕŒ¬≈Õ ; ARM_UNIT.ASM
+; OK_UNIT - –û–ë–ù–û–í–ï–ù ; ARM_UNIT.ASM
 
-; 16.3.1996 arm_unit   ÛÎÂÒÌÂÌËˇ Á‡ ‚˙ÁÍ‡ Ò œ‡ÒÍ‡Î-˛ÌËÚ‡
+; 16.3.1996 arm_unit   —É–ª–µ—Å–Ω–µ–Ω–∏—è –∑–∞ –≤—Ä—ä–∑–∫–∞ —Å –ü–∞—Å–∫–∞–ª-—é–Ω–∏—Ç–∞
 ;
-; ‰Ó·‡‚ÂÌË - share_arch,  share_archive
+; –¥–æ–±–∞–≤–µ–Ω–∏ - share_arch,  share_archive
 ;
-; ‰Ó·‡‚ÂÌË - count_bits,  arm_flags
+; –¥–æ–±–∞–≤–µ–Ω–∏ - count_bits,  arm_flags
 ;
 
 unitable:
@@ -51,13 +51,13 @@ Arm_Flags:
 
 
 
-; ÔÂ·Óˇ‚‡ÌÂ Ì‡ ·ËÚÓ‚ÂÚÂ ‚ Â‰ËÌËˆ‡ ‚ Ó·Î‡ÒÚ ÓÚ Ô‡ÏÂÚÚ‡
+; –ø—Ä–µ–±—Ä–æ—è–≤–∞–Ω–µ –Ω–∞ –±–∏—Ç–æ–≤–µ—Ç–µ –≤ –µ–¥–∏–Ω–∏—Ü–∞ –≤ –æ–±–ª–∞—Å—Ç –æ—Ç –ø–∞–º–µ—Ç—Ç–∞
 ;
-;     ds:si  ‡‰ÂÒ Ì‡ ·ÛÙÂ
-;     cx     ‡ÁÏÂ Ì‡ ·ÛÙÂ‡ ‚ ·‡ÈÚÓ‚Â
-;     dx:di  ·Óˇ˜ ÔÂ‰Ë ÔÓ‚ËÍ‚‡ÌÂ
+;     ds:si  –∞–¥—Ä–µ—Å –Ω–∞ –±—É—Ñ–µ—Ä
+;     cx     —Ä–∞–∑–º–µ—Ä –Ω–∞ –±—É—Ñ–µ—Ä–∞ –≤ –±–∞–π—Ç–æ–≤–µ
+;     dx:di  –±—Ä–æ—è—á –ø—Ä–µ–¥–∏ –ø–æ–≤–∏–∫–≤–∞–Ω–µ
 ;
-;     dx:ax  ·Óˇ˜‡ ÒÎÂ‰ ÔÓ‚ËÍ‚‡ÌÂ
+;     dx:ax  –±—Ä–æ—è—á–∞ —Å–ª–µ–¥ –ø–æ–≤–∏–∫–≤–∞–Ω–µ
 count_free:
   SHR   CX,1          ; 24D2  D1 E9
   JNC   cnt_lp        ; 24D4  73 05
@@ -76,7 +76,7 @@ cnt_lp2:
   XCHG  AX,DI         ; 24E4  97
   RET                 ; 24E5  C3
 
-cnt_lp1:  ; ¡–Œ≈Õ≈
+cnt_lp1:  ; –ë–†–û–ï–ù–ï
   INC   DI            ; 24E6  47
   JNZ   cnt_lp2       ; 24E7  75 F3
   INC   DX            ; 24E9  42
@@ -258,7 +258,7 @@ no_er_intro:
 
 
 
-; --- ¬⁄«—“¿ÕŒ¬≈Õ “≈ —“ Œ“ ARM_UNIT.ASM: adj_ss .. scan_pars ---
+; --- –í–™–ó–°–¢–ê–ù–û–í–ï–ù –¢–ï–ö–°–¢ –û–¢ ARM_UNIT.ASM: adj_ss .. scan_pars ---
 adj_ss:
      xor     di,di
      mov     ds,di
@@ -283,8 +283,8 @@ adj_ss:
      mov     sp,stack_size
 stack_offs   = $-2
      sti
-                ; ÍÓÔË‡ÌÂ Ì‡ Ô‡‡ÏÂÚËÚÂ
-                ; ‚ ÒÓ·ÒÚ‚ÂÌËˇ ÒÚÂÍ
+                ; –∫–æ–ø–∏—Ä–∞–Ω–µ –Ω–∞ –ø–∞—Ä–∞–º–µ—Ç—Ä–∏—Ç–µ
+                ; –≤ —Å–æ–±—Å—Ç–≤–µ–Ω–∏—è —Å—Ç–µ–∫
      les     cx,[di].dword1+8
      push    es
      push    cx
@@ -540,7 +540,7 @@ and_end:
   JMP   SHORT swapmem2 ; 2785  EB BC
 
 
-; --- ¬⁄«—“¿ÕŒ¬≈Õ “≈ —“ Œ“ ARM_UNIT.ASM: or_mem .. NOT_mem ---
+; --- –í–™–ó–°–¢–ê–ù–û–í–ï–ù –¢–ï–ö–°–¢ –û–¢ ARM_UNIT.ASM: or_mem .. NOT_mem ---
 or_mem:
      call    move_pars
      shr     cx,1
@@ -722,17 +722,17 @@ pushelofs:
   RETF  10h            ; 287F  CA 10 00
 
 
-; adj_ss       = 25E3h ; Œ“ (ARM_UNIT.ASM) /
-; busy         = 2677h ; Œ“ (ARM_UNIT.ASM) /
-; busy_loop    = 267Ah ; Œ“ (ARM_UNIT.ASM) /
-; int24_handl  = 2683h ; Œ“ (ARM_UNIT.ASM) /
-; ign_break    = 2696h ; Œ“ (ARM_UNIT.ASM) /
-; scan_pars    = 2697h ; Œ“ (ARM_UNIT.ASM) /
+; adj_ss       = 25E3h ; –û–¢ (ARM_UNIT.ASM) /
+; busy         = 2677h ; –û–¢ (ARM_UNIT.ASM) /
+; busy_loop    = 267Ah ; –û–¢ (ARM_UNIT.ASM) /
+; int24_handl  = 2683h ; –û–¢ (ARM_UNIT.ASM) /
+; ign_break    = 2696h ; –û–¢ (ARM_UNIT.ASM) /
+; scan_pars    = 2697h ; –û–¢ (ARM_UNIT.ASM) /
 ; 
-; stack_offs   = 2616h ; Œ“ (ARM_UNIT.ASM) /
-; old_ss       = 2635h ; Œ“ (ARM_UNIT.ASM) /
-; old_sp       = 263Ah ; Œ“ (ARM_UNIT.ASM) /
-; ex_i         = 266Ah ; Œ“ (ARM_UNIT.ASM) /
+; stack_offs   = 2616h ; –û–¢ (ARM_UNIT.ASM) /
+; old_ss       = 2635h ; –û–¢ (ARM_UNIT.ASM) /
+; old_sp       = 263Ah ; –û–¢ (ARM_UNIT.ASM) /
+; ex_i         = 266Ah ; –û–¢ (ARM_UNIT.ASM) /
 
-; ÌˇÏ‡ ‰‡ „Ë ÔÓÔ˙Î‚‡Ï ÔÓ ‰Ó„‡‰Í‡ - «¿ŸŒ  ‰Ó„‡‰Í‡  —À≈ƒ  ¿“Œ «¿ “ﬂ’ »Ã¿ –≈¿À≈Õ ¿ƒ–≈— 
-; - “≈ —¿ œŒ¬» ¬¿Õ» ¬≈◊≈ » Œ“ —¿ÃŒ“Œ œŒ¬» ¬¿Õ≈ œŒÀ”◊¿¬¿Ã≈ “≈’Õ»“≈ ¿ƒ–≈—» ==> —¿ Œœ–≈ƒ≈À≈Õ»
+; –Ω—è–º–∞ –¥–∞ –≥–∏ –ø–æ–ø—ä–ª–≤–∞–º –ø–æ –¥–æ–≥–∞–¥–∫–∞ - –ó–ê–©–û  –¥–æ–≥–∞–¥–∫–∞  –°–õ–ï–î –ö–ê–¢–û –ó–ê –¢–Ø–• –ò–ú–ê –†–ï–ê–õ–ï–ù –ê–î–†–ï–° 
+; - –¢–ï –°–ê –ü–û–í–ò–ö–í–ê–ù–ò –í–ï–ß–ï –ò –û–¢ –°–ê–ú–û–¢–û –ü–û–í–ò–ö–í–ê–ù–ï –ü–û–õ–£–ß–ê–í–ê–ú–ï –¢–ï–•–ù–ò–¢–ï –ê–î–†–ï–°–ò ==> –°–ê –û–ü–†–ï–î–ï–õ–ï–ù–ò
