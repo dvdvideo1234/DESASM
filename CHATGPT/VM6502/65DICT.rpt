@@ -1,0 +1,240 @@
+== ЕКСПОРТИРАНИ (183) ==
+(2#            N_2LIT       токен  2090 ($082A)
+(#             N_LIT        токен  2092 ($082C)
+(;#            N_LITX       токен  2096 ($0830)
+XEP            N_XEP        токен  2100 ($0834)
+(VAR           N_VAR        токен  2104 ($0838)
+(VAR2          N_VAR2       токен  2108 ($083C)
+(#|            N_RHOOK      токен  2112 ($0840)
+@              N_FETCH      токен  2120 ($0848)
+(CNST          N_CNST       токен  2122 ($084A)
+(TOVAL         N_TOVAL      токен  2126 ($084E)
+!              N_STORE      токен  2128 ($0850)
+(PNT@          N_DOPOINT    токен  2134 ($0856)
+@EXECUTE       N__EXECUTE   токен  2136 ($0858)
+EX             N_EX         токен  2142 ($085E)
+EXECUTE        N_EXECUTE    токен  2146 ($0862)
+(PNT!          N_SETPOINT   токен  2150 ($0866)
+(;#+           N__ADDRET    токен  2158 ($086E)
+(;#&           N__ANDRET    токен  2164 ($0874)
+(#&            N_ANDLIT     токен  2170 ($087A)
+(#-            N_SUBLIT     токен  2178 ($0882)
+-              N_SUB        токен  2180 ($0884)
+(;F>           P_RETCODE    токен  2187 ($088B)
+(RF>           P_RDRPCOD    токен  2203 ($089B)
+(F>            P_TOCODE     токен  2213 ($08A5)
+(DFR           N_DEFER      токен  2220 ($08AC)
+@EXEC          N__EXEC      токен  2222 ($08AE)
+EXEC           P_EXEC       токен  2227 ($08B3)
+;DROP          N_XDROP      токен  2282 ($08EA)
+DROP;          P_DROPX      токен  2287 ($08EF)
+;              P_RET        токен  2289 ($08F1)
+RDROP;         P_RDROPX     токен  2295 ($08F7)
+(-IF           N_MIF        токен  2300 ($08FC)
+(IF-           P_IFM        токен  2305 ($0901)
+(0IF           N_ZIF        токен  2324 ($0914)
+(IF            P_IF         токен  2329 ($0919)
+(BR            P_JMP        токен  2337 ($0921)
+I+             N_IPLUS      токен  2350 ($092E)
+(DO+           N_DO         токен  2358 ($0936)
+(FOR           P_FOR        токен  2371 ($0943)
+(NEXT          P_NEXT       токен  2383 ($094F)
+SKIP           P_SKIP       токен  2397 ($095D)
+2-             P_DEC2       токен  2419 ($0973)
+1-             P_DEC        токен  2421 ($0975)
+2+             P_INC2       токен  2433 ($0981)
+1+             P_INC        токен  2435 ($0983)
+NEG            N_NEG        токен  2448 ($0990)
+NOT            P_NOT        токен  2453 ($0995)
+XOR            P_XOR        токен  2457 ($0999)
+PUSH           P_PUSH       токен  2477 ($09AD)
+(DZ2           P_DOES2      токен  2487 ($09B7)
+(DZ1           P_DOES1      токен  2491 ($09BB)
+(DZ            P_DOES       токен  2495 ($09BF)
+POP            P_POP        токен  2495 ($09BF)
+OVER           P_OVER       токен  2505 ($09C9)
+DUP            P_DUP        токен  2509 ($09CD)
+NIP            P_NIP        токен  2521 ($09D9)
+W>BB           P_WBB        токен  2531 ($09E3)
+C!R-           P_CRSTM      токен  2549 ($09F5)
+(#UMIN         N_UMINLIT    токен  2560 ($0A00)
+UMIN           N_UMIN       токен  2562 ($0A02)
+(DROP          P_DROP       токен  2567 ($0A07)
+C!R+           P_CRSTOREP   токен  2573 ($0A0D)
+I              P_I          токен  2583 ($0A17)
+K              P_K          токен  2589 ($0A1D)
+J              P_J          токен  2599 ($0A27)
+A@             P_ALD        токен  2615 ($0A37)
+@A+            P_AFETCHP    токен  2619 ($0A3B)
+@R+            P_RFETCHP    токен  2625 ($0A41)
+C@R+           P_CRFETCHP   токен  2633 ($0A49)
+ODD            P_ODD        токен  2647 ($0A57)
+1              P_ONE        токен  2651 ($0A5B)
+A!             P_AST        токен  2659 ($0A63)
+!A+            P_ASTOREP    токен  2671 ($0A6F)
+!R+            P_RSTOREP    токен  2677 ($0A75)
+XR             P_XR         токен  2691 ($0A83)
+(SKIP"         P_SKIPSTR    токен  2713 ($0A99)
+XA             P_XA         токен  2733 ($0AAD)
+NAND           P_NAND       токен  2755 ($0AC3)
++2/            P_P2DIV      токен  2779 ($0ADB)
+(UM*           P_UMMUL      токен  2807 ($0AF7)
+DEPTH          P_DEPTH      токен  2851 ($0B23)
+(UM/MOD        P_UMDIVMOD   токен  2863 ($0B2F)
+CMOVE          P_MEMCPY     токен  2939 ($0B7B)
+CMOVE>         P_MEMCPYM    токен  2977 ($0BA1)
+R1-            P_RDECR      токен  3057 ($0BF1)
+RDROP          P_RDROP      токен  3069 ($0BFD)
+>DEA           P_NEXTDEA    токен  3123 ($0C33)
+=              N_EQU        токен  3186 ($0C72)
+0=             P_ZEQ        токен  3191 ($0C77)
+0              P_ZERO       токен  3199 ($0C7F)
+-1             P_MONE       токен  3201 ($0C81)
+<              N_LESS       токен  3210 ($0C8A)
+0<             P_ZLESS      токен  3215 ($0C8F)
+(PARS          P_PARS       токен  3223 ($0C97)
+(S>"           P_MAKE       токен  3293 ($0CDD)
+C@+            N_C_P        токен  3376 ($0D30)
+DEC            N_DEC        токен  3384 ($0D38)
+LLN            N_LLEN       токен  3394 ($0D42)
+H|             N_XDP        токен  3398 ($0D46)
+H              N_DP         токен  3404 ($0D4C)
+ERRV           N_ERRV       токен  3408 ($0D50)
+ACCEPT         N_ACCEPT     токен  3412 ($0D54)
+OK             N_OK         токен  3416 ($0D58)
+CLRSCR         N_CLRSCR     токен  3434 ($0D6A)
+EMIT           N_EMIT       токен  3438 ($0D6E)
+KEY            N_KEY        токен  3442 ($0D72)
+FOUND          N_FOUND      токен  3448 ($0D78)
+INITED         N_INITED     токен  3454 ($0D7E)
+COUNT          N_COUNT      токен  3458 ($0D82)
+-ROT           N_MROT       токен  3468 ($0D8C)
+ROT            N_ROT        токен  3470 ($0D8E)
+NOP            N_NOP        токен  3478 ($0D96)
+2*             N_2MUL       токен  3480 ($0D98)
++              N_ADD        токен  3482 ($0D9A)
+DROP           N_DROP       токен  3484 ($0D9C)
+2/             N_2DIV       токен  3486 ($0D9E)
+AVG            N_AVG        токен  3488 ($0DA0)
+(WARY          N_WARY       токен  3494 ($0DA6)
+(BARY          N_BARY       токен  3496 ($0DA8)
+SKIP?          N_SKIP?      токен  3502 ($0DAE)
+2DROP          N_DROP2      токен  3508 ($0DB4)
+TIMES          N_TIMES      токен  3512 ($0DB8)
+TIMES|         N_XTIMES     токен  3516 ($0DBC)
+;SPC           N_XSPC       токен  3530 ($0DCA)
+SPC            N_SPC        токен  3532 ($0DCC)
+(."            N_CSDOT      токен  3540 ($0DD4)
+ID.            N_IDOT       токен  3544 ($0DD8)
+."             N_LTYPE      токен  3546 ($0DDA)
+TYPE           N_TYPE       токен  3548 ($0DDC)
+UM/MOD         N_UMDIVMOD   токен  3558 ($0DE6)
+UM*            N_MUMUL      токен  3566 ($0DEE)
+A*             N_MULA       токен  3572 ($0DF4)
+(;@,           N_DZCOM      токен  3578 ($0DFA)
+@,             N__COMMA     токен  3580 ($0DFC)
+,              N_COMMA      токен  3582 ($0DFE)
+!+             N_STP        токен  3584 ($0E00)
+COMPILE        N_COMPILE    токен  3592 ($0E08)
+(;@C,          N_DZCOMB     токен  3598 ($0E0E)
+@C,            N__COMMAB    токен  3600 ($0E10)
+C,             N_COMMAB     токен  3602 ($0E12)
+C!+            N_STPB       токен  3604 ($0E14)
+ALLOT          N_ALLOT      токен  3612 ($0E1C)
+EVAL           N_EVAL       токен  3618 ($0E22)
+OPER[          N_OPER       токен  3642 ($0E3A)
+:`             N_COLONT     токен  3652 ($0E44)   (immediate)
+:              N_COLON      токен  3652 ($0E44)
+>,             N_RPAR       токен  3654 ($0E46)
+STR            N_STR        токен  3680 ($0E60)
+;`             N_SEMICOLON  токен  3690 ($0E6A)   (immediate)
+,<`            N_LPAR       токен  3694 ($0E6E)   (immediate)
+FIND           N_FIND       токен  3696 ($0E70)
+UMINF          P_UMINF      токен  3749 ($0EA5)
+PARSE          N_PARSE      токен  3776 ($0EC0)
+TOKEN?         N_TOKEN?     токен  3788 ($0ECC)
+TOKEN          N_TOKEN      токен  3792 ($0ED0)
+DUPC@          N_DUPC_      токен  3794 ($0ED2)
+C@             N_C_         токен  3796 ($0ED4)
+WORD           N_WORD       токен  3806 ($0EDE)
+S>DP"          N_DPSTR      токен  3812 ($0EE4)
+S>"            N_MAKESTR    токен  3814 ($0EE6)
+WITHIN         N_WITHIN     токен  3824 ($0EF0)
+U<             N_ULESS      токен  3834 ($0EFA)
+>DIG           N_TODIG      токен  3846 ($0F06)
+EXIT_GETNUM    N_EXIT_GETNUM токен  3890 ($0F32)
+LIT,           N_COMPLIT    токен  3898 ($0F3A)
+GETNUMC        N_GETNUMC    токен  3908 ($0F44)
+GETNUM         N_GETNUM     токен  3912 ($0F48)
+GETNUMZ        N_GETNUMZ    токен  3916 ($0F4C)
+(A?0           N_ABORT_QZ   токен  3950 ($0F6E)
+(A?            N_ABORT_Q    токен  3952 ($0F70)
+CREATE         N_CREATE     токен  3978 ($0F8A)
+=M,            N_CODECOM    токен  3982 ($0F8E)
+=H             N_DPENTRY    токен  3986 ($0F92)
+L">T           N_PUSHSTR    токен  3994 ($0F9A)
+S>T            N_MEMDICT    токен  3998 ($0F9E)
+PUSHMEM        N_PUSHMEM    токен  4000 ($0FA0)
+>T             N_XTDICT     токен  4008 ($0FA8)
+!-             N_STM        токен  4010 ($0FAA)
+C!-            N_CSTM       токен  4022 ($0FB6)
+(ACPT          N_ZACCEPT    токен  4060 ($0FDC)
+(ABORT         P_INIT       токен  4163 ($1043)
+;``            N_SEMICOLON  токен  3690 ($0E6A)   (immediate)
+,<``           N_LPAR       токен  3694 ($0E6E)   (immediate)
+
+== ПРОПУСНАТИ (47) ==
+N_VM_EMIT        няма коментар
+N_VM_KEY         няма коментар
+P_IOEMIT         няма коментар
+P_IOKEY          няма коментар
+N_AND            няма коментар
+N_DZIF           няма коментар
+N_NOT            няма коментар
+N_2DUP           няма коментар
+P_J2             няма коментар
+P_SWAP           няма коментар
+P_DECBYTE        няма коментар
+P_INCBYTE        бележка, не име
+N_XLTIB          описание на метод
+N_TOLTIB         описание на метод
+N_LTIB           описание на метод
+N_TOETIB         описание на метод
+N_ETIB           описание на метод
+N_XDICT          няма коментар
+N_TODICT         няма коментар
+N_DICT           описание (не-ASCII)
+N_XNUMPTR        няма коментар
+N_TONUMPTR       няма коментар
+N_NUMPTR         няма коментар
+N_GETCHAR        няма коментар
+N_TONUMBASE      описание на метод
+N_NUMBASE        описание (не-ASCII)
+N_TODP           няма коментар
+N_OKDOT          няма коментар
+N_TOFIND         няма коментар
+N_TOINIT         няма коментар
+N_MULAN          стек-коментар
+N_FINDC          стек-коментар
+N_2P             няма коментар
+N_FINDCZ         стек-коментар
+N_FINDZ1         няма коментар
+N_FINDZ2         няма коментар
+N_TOKENZ         няма коментар
+N_DUP_INR        стек-коментар
+N_INRANGE        стек-коментар
+N_EXPROC         стек-коментар
+N_ERR_DIG        стек-коментар
+N_ERRDT          няма коментар
+N_ERRDOT         няма коментар
+N_ONSTART        няма коментар
+N_ZACCX3         няма коментар
+N_ZACCX2         няма коментар
+N_ZACCX1         няма коментар
+
+== ДУБЛИРАНИ ИМЕНА (0) ==
+
+== ПАМЕТ ==
+FINAL=$1066  FREEMEM=$1974  текст=2316 B
+речникът заема ~1224 B (от $8000 надолу до $7B38)
+свободно за код: $105E..$7B38 = 27354 B

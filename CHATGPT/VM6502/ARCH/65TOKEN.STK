@@ -1,0 +1,236 @@
+; 65TOKEN.STK - VM6502D stack-effect registry
+; Generated from the uploaded 65TOKEN(3).lst
+; Source header in LST: 65TOKEN.ASM
+; Fields: ASM_NAME | EXTERNAL_NAME | DS_EFFECT | RS_EFFECT | COMMENT
+; DS/RS start at 8000H (unknown/unanalysed); effects are recorded as +, -, 0, or remain 8000H.
+; External name "-" means no external Forth name assigned yet.
+; STK-EFFECT=8000H means not yet determined by execution trace.
+; All N_ and P_ symbols in the LST symbol table are included.
+; Total: 226 words (159 N_, 67 P_).
+
+N_ABORT_Q              | - | ? | ? | STK-EFFECT=8000H; LST=$0F7E
+N_ABORT_QZ             | - | ? | ? | STK-EFFECT=8000H; LST=$0F7C
+N_ACCEPT               | - | ? | ? | STK-EFFECT=8000H; LST=$0D24
+N_ADD                  | - | ? | ? | STK-EFFECT=8000H; LST=$0DA8
+N_AFETCH               | - | ? | ? | STK-EFFECT=8000H; LST=$0D94
+N_ALLOT                | - | ? | ? | STK-EFFECT=8000H; LST=$0E2A
+N_AND                  | - | ? | ? | STK-EFFECT=8000H; LST=$0856
+N_ANDLIT               | - | ? | ? | STK-EFFECT=8000H; LST=$0854
+N_ASTORE               | - | ? | ? | STK-EFFECT=8000H; LST=$0D8E
+N_AVG                  | - | ? | ? | STK-EFFECT=8000H; LST=$0DAE
+N_BARY                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DB6
+N_CLRSCR               | - | ? | ? | STK-EFFECT=8000H; LST=$0D39
+N_CNST                 | - | ? | ? | STK-EFFECT=8000H; LST=$0824
+N_CODECOM              | - | ? | ? | STK-EFFECT=8000H; LST=$0F9C
+N_COLON                | - | ? | ? | STK-EFFECT=8000H; LST=$0E52
+N_COLONT               | - | ? | ? | STK-EFFECT=8000H; LST=$0E52
+N_COMMA                | - | ? | ? | STK-EFFECT=8000H; LST=$0E0C
+N_COMMAB               | - | ? | ? | STK-EFFECT=8000H; LST=$0E20
+N_COMPILE              | - | ? | ? | STK-EFFECT=8000H; LST=$0E16
+N_COMPLIT              | - | ? | ? | STK-EFFECT=8000H; LST=$0F48
+N_COUNT                | - | ? | ? | STK-EFFECT=8000H; LST=$0D78
+N_CREATE               | - | ? | ? | STK-EFFECT=8000H; LST=$0F98
+N_CSDOT                | - | ? | ? | STK-EFFECT=8000H; LST=$0DE2
+N_CSTM                 | - | ? | ? | STK-EFFECT=8000H; LST=$0FC4
+N_C_                   | - | ? | ? | STK-EFFECT=8000H; LST=$0EE2
+N_C_P                  | - | ? | ? | STK-EFFECT=8000H; LST=$0D00
+N_DEC                  | - | ? | ? | STK-EFFECT=8000H; LST=$0D08
+N_DEFER                | - | ? | ? | STK-EFFECT=8000H; LST=$087C
+N_DICT                 | - | ? | ? | STK-EFFECT=8000H; LST=$0CF0
+N_DO                   | - | ? | ? | STK-EFFECT=8000H; LST=$0906
+N_DOPOINT              | - | ? | ? | STK-EFFECT=8000H; LST=$0830
+N_DP                   | - | ? | ? | STK-EFFECT=8000H; LST=$0D1C
+N_DPENTRY              | - | ? | ? | STK-EFFECT=8000H; LST=$0FA0
+N_DPSTR                | - | ? | ? | STK-EFFECT=8000H; LST=$0EF2
+N_DROP                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DAA
+N_DROP2                | - | ? | ? | STK-EFFECT=8000H; LST=$0DC2
+N_DUPC_                | - | ? | ? | STK-EFFECT=8000H; LST=$0EE0
+N_DUP_INR              | - | ? | ? | STK-EFFECT=8000H; LST=$0EF8
+N_DZCOM                | - | ? | ? | STK-EFFECT=8000H; LST=$0E08
+N_DZCOMB               | - | ? | ? | STK-EFFECT=8000H; LST=$0E1C
+N_DZIF                 | - | ? | ? | STK-EFFECT=8000H; LST=$08E2
+N_EMIT                 | - | ? | ? | STK-EFFECT=8000H; LST=$0D3D
+N_ENTRY                | - | ? | ? | STK-EFFECT=8000H; LST=$0FA2
+N_EQU                  | - | ? | ? | STK-EFFECT=8000H; LST=$0C42
+N_ERRDOT               | - | ? | ? | STK-EFFECT=8000H; LST=$0F90
+N_ERRDT                | - | ? | ? | STK-EFFECT=8000H; LST=$0F84
+N_ERRV                 | - | ? | ? | STK-EFFECT=8000H; LST=$0D20
+N_ERR_DIG              | - | ? | ? | STK-EFFECT=8000H; LST=$0F78
+N_ETIB                 | - | ? | ? | STK-EFFECT=8000H; LST=$0CE6
+N_EVAL                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E30
+N_EX                   | - | ? | ? | STK-EFFECT=8000H; LST=$0838
+N_EXECUTE              | - | ? | ? | STK-EFFECT=8000H; LST=$083C
+N_EXIT_GETNUM          | - | ? | ? | STK-EFFECT=8000H; LST=$0F40
+N_EXPROC               | - | ? | ? | STK-EFFECT=8000H; LST=$0F78
+N_FETCH                | - | ? | ? | STK-EFFECT=8000H; LST=$0822
+N_FIND                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E7E
+N_FINDC                | - | ? | ? | STK-EFFECT=8000H; LST=$0E56
+N_FINDCZ               | - | ? | ? | STK-EFFECT=8000H; LST=$0E62
+N_FINDZ1               | - | ? | ? | STK-EFFECT=8000H; LST=$0E86
+N_FINDZ2               | - | ? | ? | STK-EFFECT=8000H; LST=$0E8C
+N_FOUND                | - | ? | ? | STK-EFFECT=8000H; LST=$0D6E
+N_GETCHAR              | - | ? | ? | STK-EFFECT=8000H; LST=$0CFE
+N_GETNUM               | - | ? | ? | STK-EFFECT=8000H; LST=$0F56
+N_GETNUMC              | - | ? | ? | STK-EFFECT=8000H; LST=$0F52
+N_GETNUMZ              | - | ? | ? | STK-EFFECT=8000H; LST=$0F5A
+N_IDOT                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DE6
+N_INITED               | - | ? | ? | STK-EFFECT=8000H; LST=$0D74
+N_INRANGE              | - | ? | ? | STK-EFFECT=8000H; LST=$0EFA
+N_IPLUS                | - | ? | ? | STK-EFFECT=8000H; LST=$08FE
+N_KEY                  | - | ? | ? | STK-EFFECT=8000H; LST=$0D41
+N_LESS                 | - | ? | ? | STK-EFFECT=8000H; LST=$0C5A
+N_LIT                  | - | ? | ? | STK-EFFECT=8000H; LST=$0806
+N_LITX                 | - | ? | ? | STK-EFFECT=8000H; LST=$080A
+N_LLEN                 | - | ? | ? | STK-EFFECT=8000H; LST=$0D12
+N_LPAR                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E7C
+N_LTIB                 | - | ? | ? | STK-EFFECT=8000H; LST=$0CE0
+N_LTYPE                | - | ? | ? | STK-EFFECT=8000H; LST=$0DE8
+N_MAKESTR              | - | ? | ? | STK-EFFECT=8000H; LST=$0EF4
+N_MEMDICT              | - | ? | ? | STK-EFFECT=8000H; LST=$0FAC
+N_MIF                  | - | ? | ? | STK-EFFECT=8000H; LST=$08CC
+N_MROT                 | - | ? | ? | STK-EFFECT=8000H; LST=$0D82
+N_MULA                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E02
+N_MULAN                | - | ? | ? | STK-EFFECT=8000H; LST=$0E00
+N_MUMUL                | - | ? | ? | STK-EFFECT=8000H; LST=$0DFC
+N_NAND                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DA2
+N_NEG                  | - | ? | ? | STK-EFFECT=8000H; LST=$0D9C
+N_NOP                  | - | ? | ? | STK-EFFECT=8000H; LST=$0DA4
+N_NUMBASE              | - | ? | ? | STK-EFFECT=8000H; LST=$0D0E
+N_NUMPTR               | - | ? | ? | STK-EFFECT=8000H; LST=$0CFA
+N_OK                   | - | ? | ? | STK-EFFECT=8000H; LST=$0D28
+N_OKDOT                | - | ? | ? | STK-EFFECT=8000H; LST=$0D2C
+N_ONSTART              | - | ? | ? | STK-EFFECT=8000H; LST=$0FCC
+N_OPER                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E48
+N_PARSE                | - | ? | ? | STK-EFFECT=8000H; LST=$0ECE
+N_PUSHMEM              | - | ? | ? | STK-EFFECT=8000H; LST=$0FAE
+N_PUSHSTR              | - | ? | ? | STK-EFFECT=8000H; LST=$0FA8
+N_RHOOK                | - | ? | ? | STK-EFFECT=8000H; LST=$081A
+N_ROT                  | - | ? | ? | STK-EFFECT=8000H; LST=$0D84
+N_RPAR                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E54
+N_SEMICOLON            | - | ? | ? | STK-EFFECT=8000H; LST=$0E78
+N_SETPOINT             | - | ? | ? | STK-EFFECT=8000H; LST=$0840
+N_SPC                  | - | ? | ? | STK-EFFECT=8000H; LST=$0DDA
+N_STM                  | - | ? | ? | STK-EFFECT=8000H; LST=$0FB8
+N_STORE                | - | ? | ? | STK-EFFECT=8000H; LST=$082A
+N_STP                  | - | ? | ? | STK-EFFECT=8000H; LST=$0E0E
+N_STPB                 | - | ? | ? | STK-EFFECT=8000H; LST=$0E22
+N_STR                  | - | ? | ? | STK-EFFECT=8000H; LST=$0E6E
+N_SUB                  | - | ? | ? | STK-EFFECT=8000H; LST=$085E
+N_SUBLIT               | - | ? | ? | STK-EFFECT=8000H; LST=$085C
+N_TIMES                | - | ? | ? | STK-EFFECT=8000H; LST=$0DC6
+N_TODICT               | - | ? | ? | STK-EFFECT=8000H; LST=$0CEE
+N_TODIG                | - | ? | ? | STK-EFFECT=8000H; LST=$0F14
+N_TODP                 | - | ? | ? | STK-EFFECT=8000H; LST=$0D1A
+N_TOETIB               | - | ? | ? | STK-EFFECT=8000H; LST=$0CE4
+N_TOFIND               | - | ? | ? | STK-EFFECT=8000H; LST=$0D6C
+N_TOINIT               | - | ? | ? | STK-EFFECT=8000H; LST=$0D72
+N_TOKEN                | - | ? | ? | STK-EFFECT=8000H; LST=$0EDE
+N_TOKENZ               | - | ? | ? | STK-EFFECT=8000H; LST=$0EE8
+N_TOLTIB               | - | ? | ? | STK-EFFECT=8000H; LST=$0CDE
+N_TONUMBASE            | - | ? | ? | STK-EFFECT=8000H; LST=$0D0C
+N_TONUMPTR             | - | ? | ? | STK-EFFECT=8000H; LST=$0CF8
+N_TOVAL                | - | ? | ? | STK-EFFECT=8000H; LST=$0828
+N_TYPE                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DEA
+N_ULESS                | - | ? | ? | STK-EFFECT=8000H; LST=$0F08
+N_UMDIVMOD             | - | ? | ? | STK-EFFECT=8000H; LST=$0DF4
+N_UMIN                 | - | ? | ? | STK-EFFECT=8000H; LST=$09D2
+N_UMINLIT              | - | ? | ? | STK-EFFECT=8000H; LST=$09D0
+N_VAR                  | - | ? | ? | STK-EFFECT=8000H; LST=$0812
+N_VAR2                 | - | ? | ? | STK-EFFECT=8000H; LST=$0816
+N_VM_EMIT              | - | ? | ? | STK-EFFECT=8000H; LST=$0D45
+N_VM_KEY               | - | ? | ? | STK-EFFECT=8000H; LST=$0D49
+N_WARY                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DB4
+N_WITHIN               | - | ? | ? | STK-EFFECT=8000H; LST=$0EFE
+N_WORD                 | - | ? | ? | STK-EFFECT=8000H; LST=$0EEC
+N_XDICT                | - | ? | ? | STK-EFFECT=8000H; LST=$0CEA
+N_XDP                  | - | ? | ? | STK-EFFECT=8000H; LST=$0D16
+N_XDROP                | - | ? | ? | STK-EFFECT=8000H; LST=$08BA
+N_XEP                  | - | ? | ? | STK-EFFECT=8000H; LST=$080E
+N_XLTIB                | - | ? | ? | STK-EFFECT=8000H; LST=$0CDA
+N_XNUMPTR              | - | ? | ? | STK-EFFECT=8000H; LST=$0CF4
+N_XSPC                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DD8
+N_XTDICT               | - | ? | ? | STK-EFFECT=8000H; LST=$0FB6
+N_XTIMES               | - | ? | ? | STK-EFFECT=8000H; LST=$0DCA
+N_ZACCEPT              | - | ? | ? | STK-EFFECT=8000H; LST=$0FEA
+N_ZACCX1               | - | ? | ? | STK-EFFECT=8000H; LST=$0FE8
+N_ZACCX2               | - | ? | ? | STK-EFFECT=8000H; LST=$0FE6
+N_ZACCX3               | - | ? | ? | STK-EFFECT=8000H; LST=$0FE4
+N_ZIF                  | - | ? | ? | STK-EFFECT=8000H; LST=$08E4
+N_2DIV                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DAC
+N_2DUP                 | - | ? | ? | STK-EFFECT=8000H; LST=$0990
+N_2LIT                 | - | ? | ? | STK-EFFECT=8000H; LST=$0804
+N_2MUL                 | - | ? | ? | STK-EFFECT=8000H; LST=$0DA6
+N_2P                   | - | ? | ? | STK-EFFECT=8000H; LST=$0E5E
+N__ADDRET              | - | ? | ? | STK-EFFECT=8000H; LST=$0848
+N__ANDRET              | - | ? | ? | STK-EFFECT=8000H; LST=$084E
+N__COMMA               | - | ? | ? | STK-EFFECT=8000H; LST=$0E0A
+N__COMMAB              | - | ? | ? | STK-EFFECT=8000H; LST=$0E1E
+N__EXEC                | - | ? | ? | STK-EFFECT=8000H; LST=$087E
+N__EXECUTE             | - | ? | ? | STK-EFFECT=8000H; LST=$0832
+P_AFETCHP              | - | +     | 0     | fetch word through AR; DS +1; LST=$0A0A
+P_ALD                  | - | +     | 0     | push word from AR; LST=$0A06
+P_AST                  | - | -     | 0     | store word into AR; LST=$0A32
+P_ASTOREP              | - | -     | 0     | store word through AR and advance address; LST=$0A3E
+P_CRFETCHP             | - | +     | 0     | fetch byte through R-held address; zero-extend to DS cell; LST=$0A18
+P_CRSTM                | - | -     | 0     | store byte through R-held address; consume DS cell; LST=$09C4
+P_CRSTOREP             | - | -     | 0     | store byte through R-held address; consume DS cell; LST=$09DC
+P_DEC                  | - | 0     | 0     | decrement DS top in place; LST=$0942
+P_DECBYTE              | - | 0     | 0     | decrement byte at R-held address; LST=$0CCA
+P_DEPTH                | - | +     | 0     | push DS depth; LST=$0AF2
+P_DOES                 | - | +     | -     | same entry as P_POP; LST=$098A
+P_DOES1                | - | 0     | 0     | advance R-held address by one cell; LST=$0986
+P_DOES2                | - | 0     | 0     | advance R-held address by one cell; LST=$0982
+P_DROP                 | - | -     | 0     | drop one DS cell; LST=$09D6
+P_DROPX                | - | -     | -     | drop one DS cell and return through R stack; LST=$08BE
+P_DUP                  | - | +     | 0     | duplicate DS top; LST=$0998
+P_EXEC                 | - | -     | 0     | consume execution token from DS; LST=$0882
+P_FOR                  | - | -     | +     | move loop count from DS to RS; LST=$0912
+P_I                    | - | +     | 0     | push loop index I; LST=$09E6
+P_IF                   | - | -     | 0     | consume branch flag; LST=$08E8
+P_IFM                  | - | -     | 0     | consume branch flag; LST=$08D0
+P_INC                  | - | 0     | 0     | increment DS top in place; LST=$0952
+P_INCBYTE              | - | 0     | 0     | increment byte at R-held address; LST=$0CCE
+P_INIT                 | - | ?     | ?     | VM-call context: stack-pointer initialization; DS/RS difference cannot be determined; effect (?,?); LST=$1050
+P_IOEMIT               | - | -     | 0     | consume character for host output; LST=$0D55
+P_IOKEY                | - | +     | 0     | push character returned by host input; LST=$0D57
+P_J                    | - | +     | 0     | push loop index J; LST=$09F6
+P_JMP                  | - | 0     | 0     | thread branch; no DS/RS cell change; LST=$08F0
+P_J2                   | - | +     | 0     | shared code path for P_J; pushes loop index; LST=$09F8
+P_K                    | - | +     | 0     | push loop index K; LST=$09EC
+P_MAKE                 | - | -     | 0     | three input cells, one output cell; LST=$0CAC
+P_MEMCPY               | - | -     | 0     | CMOVE: consume three input cells; LST=$0B4A
+P_MEMCPYM              | - | -     | 0     | CMOVE>: consume three input cells; LST=$0B70
+P_MONE                 | - | +     | 0     | push -1; LST=$0C50
+P_NAND                 | - | -     | 0     | two DS cells become one; LST=$0A92
+P_NEXT                 | - | 0     | 0     | VM-call context: normal loop transition (0,0); on loop termination RS effect is -1, i.e. (0,-1); LST=$091E
+P_NEXTDEA              | - | 0     | 0     | advance AR to next dictionary entry; no DS/RS cell change; LST=$0C02
+P_NIP                  | - | -     | 0     | remove second DS cell; LST=$09A4
+P_NOT                  | - | 0     | 0     | invert DS top in place; LST=$0960
+P_ODD                  | - | 0     | 0     | replace DS value by odd flag; LST=$0A26
+P_ONE                  | - | +     | 0     | push carry as integer flag; LST=$0A2A
+P_OVER                 | - | +     | 0     | copy second DS cell to top; LST=$0994
+P_PARS                 | - | 0     | 0     | three input cells become three result cells; LST=$0C66
+P_POP                  | - | +     | -     | move one cell from RS to DS; LST=$098A
+P_PUSH                 | - | -     | +     | move one cell from DS to RS; LST=$0978
+P_P2DIV                | - | 0     | 0     | two DS cells become two result cells; LST=$0AAA
+P_RDECR                | - | 0     | 0     | decrement RS top in place; LST=$0BC0
+P_RDROP                | - | 0     | -     | drop one RS cell; LST=$0BCC
+P_RDROPX               | - | 0     | -     | drop one RS cell, then consume threaded return address; LST=$08C6
+P_RET                  | - | 0     | -     | return: pop one return address from RS; LST=$08C0
+P_RETCODE              | - | 0     | -     | return to caller; pop one return address from RS; LST=$0864
+P_RFETCHP              | - | +     | 0     | fetch inline word through return-address pointer; DS +1; LST=$0A10
+P_RSTOREP              | - | -     | 0     | store DS word through R-held address; LST=$0A44
+P_SKIP                 | - | 0     | 0     | skip one inline token; LST=$092C
+P_SKIPSTR              | - | +     | 0     | VM-call context: consumes one DS cell, no RS change; effect (1,0); LST=$0A68
+P_SWAP                 | - | 0     | 0     | swap two DS cells; LST=$0B36
+P_TOCODE               | - | 0     | 0     | transfer to inline machine code; no DS/RS cell change; LST=$0874
+P_UMDIVMOD             | - | 0     | 0     | two input cells become two result cells; LST=$0AFE
+P_UMINF                | - | -     | 0     | three input cells become two result cells; LST=$0EB2
+P_UMMUL                | - | 0     | 0     | two input cells become double-cell product; LST=$0AC6
+P_WBB                  | - | +     | 0     | one input cell becomes two byte-valued cells; LST=$09B2
+P_XA                   | - | 0     | 0     | exchange AR with RS top; no net DS/RS depth change; LST=$0A7C
+P_XOR                  | - | -     | 0     | two DS cells become one; LST=$0964
+P_XR                   | - | 0     | 0     | exchange DS top with RS top; LST=$0A52
+P_ZEQ                  | - | 0     | 0     | replace DS value by zero flag; LST=$0C46
+P_ZERO                 | - | +     | 0     | push 0; LST=$0C4E
+P_ZLESS                | - | 0     | 0     | replace DS value by signed-negative flag; LST=$0C5E

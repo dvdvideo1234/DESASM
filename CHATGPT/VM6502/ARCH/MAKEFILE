@@ -1,0 +1,15 @@
+
+AS65 = as65.exe
+SOURCE = 65TOKEN.ASM
+OUTPUT = 65TOKEN.bin
+LISTING = 65TOKEN.lst
+
+.PHONY: all clean
+
+all: $(OUTPUT)
+
+$(OUTPUT): $(SOURCE)
+	"$(AS65)" -i -h0 -t -l$(LISTING) -o$(OUTPUT) "$(SOURCE)"
+
+clean:
+	del /q $(OUTPUT) $(LISTING) 2>nul

@@ -1,0 +1,5 @@
+: SKIPLINE  10 PARSE 2DROP ;
+: \  SKIPLINE ;
+: \`  SKIPLINE ;
+: (  41 PARSE 2DROP ;
+: (`  41 PARSE 2DROP ;
