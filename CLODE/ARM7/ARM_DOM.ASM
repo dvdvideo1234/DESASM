@@ -1,7 +1,7 @@
-; arm_dom.asm -  ° Ў®І  ± ®Ў« ±ІЁ
+; arm_dom.asm -  работа с области
 ; 6/01/1995
 
-; ®±ў®Ў®¦¤ ў ­Ґ ­  Ґ«Ґ¬Ґ­І ®І ±ЇЁ±єЄ  ­  ®Ў« ±ІЁІҐ
+; освобождаване на елемент от списъка на областите
 ;
 release_dom:
      push    si         ; release dom_item in memory
@@ -12,7 +12,7 @@ release_dom:
 domf_ex:
      ret
 
-;time record in files  {Ї ЄҐІЁ° ­Ґ ­  ў°Ґ¬ҐІ®}
+;time record in files  {пакетиране на времето}
 ;
 ful_time:
      call    date?
@@ -20,7 +20,7 @@ ful_time:
      call    time?
      pop     dx
      retf
-; ў§Ґ¬ ­Ґ ­  ¤ І І  Є І® Ї ЄҐІЁ° ­  ¤і¬ 
+; вземане на датата като пакетирана дума
 ;
 date?:
      mov     ah,2ah
@@ -30,7 +30,7 @@ date?:
      sub     ax,1980
      jmp     short tm_dt
 
-; ў§Ґ¬ ­Ґ ­  · ±  Є І® Ї ЄҐІЁ° ­  ¤і¬ 
+; вземане на часа като пакетирана дума
 ;
 time?:
      mov     ah,2ch
@@ -64,19 +64,19 @@ erase_dom:
      mov     cl,0
      jmp     short domfd
 
-; Ї°Ґ¤ҐґЁ­Ё° ­Ґ ­  ®Ў« ±І
+; предефиниране на област
 ;
 redefine:
      call    erase_dom?
      jc      domf_ex
 
-; ¤ҐґЁ­Ё° ­Ґ ­  ®Ў« ±І ± ¤ ¤Ґ­ ° §¬Ґ° Ґ«Ґ¬Ґ­ІЁ
+; дефиниране на област с даден размер елементи
 ;
 define_dom:
      mov     cl,[bp].dword3
      db      0bfh       ; mov di,#
 
-; ° §¬Ґ° ­  Ґ«Ґ¬Ґ­ІЁІҐ ®І ®Ў« ±ІІ 
+; размер на елементите от областта
 ;
 test_dom:
      mov     cl,-1
@@ -89,7 +89,7 @@ domf4_6:
      xor     ah,ah
 defdfz:
      mov     al,defdom_cod
-     pop     si         ; ў§Ґ¬ ­Ґ ­  ўє§ў° ІҐ­  ¤°Ґ± - Єє±
+     pop     si         ; вземане на възвратен адрес - къс
      push    dx         ; nil
      push    bx         ;
      push    es
@@ -97,47 +97,47 @@ defdfz:
      xchg    ax,cx
      cbw
      cwd
-     push    dx         ; ¤є«¦Ё­  ­  Ґ«Ґ¬Ґ­І
+     push    dx         ; дължина на елемент
      push    ax         ;
      xchg    ax,cx
-     push    cs         ; Є®¤®ў ±ҐЈ¬Ґ­І ў ±ІҐЄ 
-     push    si         ; ўє§ў° ІҐ­  ¤°Ґ± ў ±ІҐЄ   - ¤є«єЈ
+     push    cs         ; кодов сегмент в стека
+     push    si         ; възвратен адрес в стека  - дълъг
      jmp     intro
 
-; Ї°®¶Ґ¤і°  §  Ё§Їє«­їў ­Ґ ­  ґі­Є¶ЁЁІҐ ­ ¤ ®Ў« ±ІЁ
+; процедура за изпълняване на функциите над области
 ;
 defdom:
-     call    find_opt   ; Іє°±Ґ­Ґ ­  Ї°ЁҐ¬­ЁЄ 
+     call    find_opt   ; търсене на приемника
      jc      deld_ex
 
-     les     ax,[bp].dword3     ; ­®ў  ¤є«¦Ё­  ­  Ґ«Ґ¬Ґ­І ?
+     les     ax,[bp].dword3     ; нова дължина на елемент ?
      mov     dx,es
-     dwinc                      ; Ї«ѕ± 1
+     dwinc                      ; плюс 1
      or      dx,dx
      jne     setelsize
      cmp     ax,128             ; >= 128
-     jbe     f_dom              ; ­Ґ
+     jbe     f_dom              ; не
 setelsize:
-     mov     ax,7               ; ¤є«¦Ё­  Ї® Ї®¤° §ЎЁ° ­Ґ
+     mov     ax,7               ; дължина по подразбиране
 f_dom:
-     cmp     al,1               ; <= 1  ІҐ±Іў ­Ґ/І°ЁҐ­Ґ ­  ®Ў« ±І
+     cmp     al,1               ; <= 1  тестване/триене на област
      mov     cx,ax
-     jbe     f_dom2             ; ¤ 
-     mov     al,2               ; Ё­ ·Ґ 2
-     mov     ch,80h             ; ҐўҐ­Іі «­® ±є§¤ ў ­Ґ ­  ®Ў« ±І
+     jbe     f_dom2             ; да
+     mov     al,2               ; иначе 2
+     mov     ch,80h             ; евентуално създаване на област
 f_dom2:
      shl     ax,1       ; index to a domfunc
      mov     [bp+2].dword3,ax
      mov     al,cl      ; al = new size
 
-     mov     di,[bp+2].dword1   ; Ё§І®·­ЁЄ ?
+     mov     di,[bp+2].dword1   ; източник ?
      or      di,[bp].dword1     ;
      je      f_dom3
-     inc     ah         ;=1     ; ґ« Ј, ·Ґ Ё¬  Ё§І®·­ЁЄ
+     inc     ah         ;=1     ; флаг, че има източник
 f_dom3:
-     mov     [bp].dword3,ax     ; °ҐЈЁ±І°Ё° ­Ґ
+     mov     [bp].dword3,ax     ; регистриране
 
-     les     di,[bp].dword2     ;  ¤°Ґ± ­  ®ЇЁ± ІҐ«
+     les     di,[bp].dword2     ; адрес на описател
      call    find_domz
      mov     cx,di
      jcxz    f_dom4
@@ -145,10 +145,10 @@ f_dom3:
 f_dom4:
      mov     cx,[bp].dword3
      dec     ch
-     je      movdomfuncs        ; ¤ўі®Ў« ±І­Ё ®ЇҐ° ¶ЁЁ
+     je      movdomfuncs        ; двуобластни операции
      dec     cl
      jc      get_stat
-     je      del_dom            ; Ё§І°Ёў ­Ґ ­  ®Ў« ±І
+     je      del_dom            ; изтриване на област
 testdomain:
      mov     al,[bx].tp_sizel
      dec     ax
@@ -158,10 +158,10 @@ testdomain:
 del_dom:
      les     cx,[bx].tp_selfp
      push    es         ; start index block number
-     push    cx         ; Ў«®Є-®ЇЁ± ІҐ« ­  Ё­¤ҐЄ± §  ®Ў« ±ІІ 
+     push    cx         ; блок-описател на индекс за областта
      les     cx,[bx].tp_sublv
      push    es         ; same of the sublevel
-     push    cx         ; Ў«®Є-®ЇЁ± ІҐ« ­  Ё­¤ҐЄ± §  Ї°ҐЇє«ў ­ҐІ®
+     push    cx         ; блок-описател на индекс за препълването
      mov     ax,[bx].item_key   ; low word of domnum
      call    deldomel   ;
      jc      deld_ex
@@ -171,7 +171,7 @@ del_dom:
      pop     ax
      pop     dx
      call    del_index
-     call    flush_file ; °ҐЈЁ±І°Ё° ­Ґ ­  ®±ў®Ў®¤Ґ­ЁІҐ Ў«®Є®ўҐ ў ЎЁІ¬ ЇЁІҐ
+     call    flush_file ; регистриране на освободените блокове в битмапите
 deld_ex:
      stc
 check_err:
@@ -190,7 +190,7 @@ ex_stat:
      ret
 
 movdomfuncs:
-     call    testdomain ; ° §¬Ґ° ­  Ґ«Ґ¬Ґ­І  ?
+     call    testdomain ; размер на елемента ?
      jnc     movdomf1
      call    get_stat
      jc      ex_stat    ; if no err then ax := 0
@@ -360,7 +360,7 @@ condense_par:                   ; other ? may be
      call    domf4_6    ; move domain in same file
      jmp     deld_ex
 
-; Іє°±Ґ­Ґ ­  ®Ў« ±І ЎҐ§ ±є§¤ ў ­Ґ
+; търсене на област без създаване
 ;
 find_domr:
      mov     ch,0
@@ -506,7 +506,7 @@ read_main_ind?:
      jne     not_arm
      or      dx,dx
      jne     main_ind?
-     cmp     ax,blk_len*3       ; ArM- °µЁўЁІҐ ±  Ї®­Ґ (1536) Ў ©І  Ё«Ё (0)
+     cmp     ax,blk_len*3       ; ArM-архивите са поне (1536) байта или (0)
      jb      not_arm
 main_ind?:
      call    block1
@@ -525,7 +525,7 @@ read_main_ind:
      call    make_index?
      jmp     short  main_ind_exist?
 
-; Ї°®¶Ґ¤і°  - Ї°®ўҐ°Є  §  Є®°ҐЄІ­®±І ­  ARM  °µЁў
+; процедура - проверка за коректност на ARM архив
 ;
 chk_sum:
      mov     cx,255
@@ -555,7 +555,7 @@ make_dom_list:
      call    init_list
      dw      dom_bufs,-tp_bodysz,temp
 ;
-; Ї°®¶Ґ¤і°  §  ­ · «­® і±І ­®ўїў ­Ґ ­  ±ЇЁ±єЄ
+; процедура за начално установяване на списък
 ;
 init_list:
      pop     di
@@ -573,7 +573,7 @@ plusbuf:
      mov     [di],ax
      ret
 
-; Ў°®© ­  Ў«®Є®ўҐІҐ ўєў ґ ©«
+; брой на блоковете във файл
 ;
 blocks:
      mov     bx,offset carry_z
@@ -621,7 +621,7 @@ set_key:
 no_buf:
      pop     cx
 del_dom_list:
-             ; ®±ў®Ў®¦¤ ў ­Ґ ­  ЎіґҐ°ЁІҐ, § ҐІЁ ®І  ЄІЁў­Ё ®Ў« ±ІЁ
+             ; освобождаване на буферите, заети от активни области
      pushf
      mov     cx,[si].dom_root
      jcxz    ex_del_dom
