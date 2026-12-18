@@ -1,50 +1,50 @@
 ; arm_funs 13/6/1995
-; ґ ©«єІ ®ЇЁ±ў  ­ ¤±І°®©ЄЁ ­ ¤ ArM, Є®ЁІ® ¬®Ј І ¤  ±Ґ Ї®«§іў І
-; Ё ўєІ°Ґ ў ­ҐЈ®
+; файлът описва надстройки над ArM, които могат да се ползуват
+; и вътре в него
 
-; Џ ђ Ћ Њ … Ќ €
+; П Р О М Е Н И
 ; ================
-; 23.7.1995 - ®Іў °ї­Ґ ­  ¤ў  ўЁ¤   °µЁўЁ   Shared / Prived
-;		 Ї°®¶Ґ¤і°  OPEN
+; 23.7.1995 - отваряне на два вида архиви   Shared / Prived
+;		 процедура OPEN
 ;=================
-; 3.12.1995 - arm_state  - § Ї §ў ­Ґ ­  ±є±І®ї­ЁҐІ® ­  ArM
-; Ї°Ё § Ї®·ў ­Ґ ­  ­®ў Ї°®¶Ґ±
+; 3.12.1995 - arm_state  - запазване на състоянието на ArM
+; при започване на нов процес
 ;
-; share_state - ±І Іі± ­    °µЁўҐ­ ґ ©« ў Ї ¬ҐІІ 
+; share_state - статус на  архивен файл в паметта
 ;
 ;0 - read/write
 ;1 - read only
 ;2 - not in memory
 ;
 ;===============================================================
-; І Ў«Ё¶  ­  ґі­Є¶ЁІҐ	­®¬Ґ°	  Ё¬Ґ ­  ґ-¶Ёї
+; таблица на функците	номер	  име на ф-ция
 
-     dw      stk_full	; -2	  Ј°ҐёЄ  - Їє«Ґ­ ±ІҐЄ
-     dw      ill_fun	; -1	  Ј°ҐёЄ  - ­ҐЇ®§­ І  ґ-¶Ёї
-table	  dw	  present    ; 0       ­ «Ё·Ґ­ ArM ў Ї ¬ҐІІ 
-     dw      self_instal; 1	  ± ¬®Ё­±І «Ё° ­Ґ ­  ўµ®¤­Ё І®·ЄЁ
-     dw      self_quit	; 2	  Ї°Ґ¬ µў ­Ґ ­  ArM ®І Ї ¬ҐІІ 
-     dw      open	; 3	  ° Ў®І  ±  °µЁў - Ё§Ў®°
-     dw      lmove	; 4	  ¬Ґ±ІҐ­Ґ ­  Ї ¬ҐІ
-     dw      read_file	; 5	  ·ҐІҐ­Ґ ®І  °µЁў
-     dw      write_file ; 6	  ЇЁ± ­Ґ ўє°µі  °µЁў
-     dw      copy_file	; 7	  Є®ЇЁ° ­Ґ ўє°µі  °µЁў
-     dw      rdblk	; 8	  ·ҐІҐ­Ґ    ®І Ў«®Є
-     dw      wrblk	; 9	  ЇЁ± ­Ґ ўє°µі Ў«®Є
-     dw      defdom	; 10	  ґ-¶ЁЁ §  ° Ў®І  ± ®Ў« ±ІЁ
-     dw      prevnext	; 11	  ґ-¶ЁЁ Ї°Ґ¤ЁёҐ­-±«Ґ¤ў №  Ґ«Ґ¬Ґ­І-®Ў« ±І
-     dw      ins_mem	; insert  ЇЁ± ­Ґ ў  °µЁў
-     dw      ins_file	; icopy   Є®ЇЁ° ­Ґ ў  °µЁў
-     dw      get_path	; 14	  Їє«Ґ­ ЇєІ ¤®  °µЁў
-     dw      setlen	; 15	  ±Єє±їў ­Ґ ­  Ґ«Ґ¬Ґ­І - ¤ ў  ¤є«¦Ё­ І 
-     dw      copy_domain; 16	  Є®ЇЁ° ­Ґ ­  ®Ў« ±І
-     dw      copy_arch	; 17	  Є®ЇЁ° ­Ґ ­   °µЁў
-     dw      info_arch	; 18	  Ё­ґ®°¬ ¶Ёї §    °µЁў
-     dw      l4read	; 19	  ўєІ°ҐЎ«®Є®ў® ·ҐІҐ­Ґ ­  4 Ў ©І 
-     dw      movelement ; 20	  ¬Ґ±ІҐ­Ґ ­  Ґ«Ґ¬Ґ­І ў ±є№  ®Ў« ±І
-     dw      arm_state	; 21	  ±є±І®ї­ЁҐ ­  ArM
-     dw      share_state; 22	  ±є±І®ї­ЁҐ ­  І®·Є І - µЁў
-     dw      commit	; 23	  Ё§µўє°«ї­Ґ ­  Ї°®¬Ґ­Ґ­ЁІҐ DOS ЎіґҐ°Ё
+     dw      stk_full	; -2	  грешка - пълен стек
+     dw      ill_fun	; -1	  грешка - непозната ф-ция
+table	  dw	  present    ; 0       наличен ArM в паметта
+     dw      self_instal; 1	  самоинсталиране на входни точки
+     dw      self_quit	; 2	  премахване на ArM от паметта
+     dw      open	; 3	  работа с архив - избор
+     dw      lmove	; 4	  местене на памет
+     dw      read_file	; 5	  четене от архив
+     dw      write_file ; 6	  писане върху архив
+     dw      copy_file	; 7	  копиране върху архив
+     dw      rdblk	; 8	  четене    от блок
+     dw      wrblk	; 9	  писане върху блок
+     dw      defdom	; 10	  ф-ции за работа с области
+     dw      prevnext	; 11	  ф-ции предишен-следващ  елемент-област
+     dw      ins_mem	; insert  писане в архив
+     dw      ins_file	; icopy   копиране в архив
+     dw      get_path	; 14	  пълен път до архив
+     dw      setlen	; 15	  скъсяване на елемент - дава дължината
+     dw      copy_domain; 16	  копиране на област
+     dw      copy_arch	; 17	  копиране на архив
+     dw      info_arch	; 18	  информация за  архив
+     dw      l4read	; 19	  вътреблоково четене на 4 байта
+     dw      movelement ; 20	  местене на елемент в съща област
+     dw      arm_state	; 21	  състояние на ArM
+     dw      share_state; 22	  състояние на точката-ахив
+     dw      commit	; 23	  изхвърляне на променените DOS буфери
      dw      read_mult	;     read multiple  Rmulty_cod   =  24
      dw      write_mul	;     write multiple Wmulty_cod   =  25
      dw      lock_dom	;
@@ -52,14 +52,14 @@ table	  dw	  present    ; 0       ­ «Ё·Ґ­ ArM ў Ї ¬ҐІІ 
 tablen = $-table	;
 
 ;================================================
-; Ї ° ¬ҐІ°Ё ­  ЇҐ°¬ ­Ґ­І­®І® § Є«ѕ·ў ­Ґ
-; es:bx  іЄ § ІҐ« Єє¬ ¤Ґ±Є°ЁЇІ®° ­  ґ ©«
-; si:di  іЄ § ІҐ« Єє¬ ¤Ґ±Є°ЁЇІ®°  -  ±І °  Є«ѕ· «Є 
-; dx:cx  іЄ § ІҐ« Єє¬ ¤Ґ±Є°ЁЇІ®°  -  ­®ў  Є«ѕ· «Є 
+; параметри на перманентното заключване
+; es:bx  указател към дескриптор на файл
+; si:di  указател към дескриптор  -  стара ключалка
+; dx:cx  указател към дескриптор  -  нова ключалка
 
 lock_dom:
-     ;­ ¬Ё° ­Ґ ­  Ї®­Ґ Ґ¤Ё­ Ґ«Ґ¬Ґ­І
-     ; Ё­ ·Ґ ±є§¤ ў ­Ґ ­  ®Ў« ±І  Ї°Ё § Є«ѕ·ў ­Ґ ­  ®Ў« ±І
+     ;намиране на поне един елемент
+     ; иначе създаване на област  при заключване на област
 
      call    find_ipt
      jc      lock_dom_err
@@ -90,12 +90,12 @@ lock_area:
      xor     ax,ax
      xchg    ax,dx
      sub     di,ax
-     mov     al,es:[di] ; ­®ў  ¤є«¦Ё­  ­  Ї °®« І 
-     call    save_buf	; § ЇЁ± ­  Ї°®¬Ґ­Ґ­Ёї ўҐ·Ґ ЎіґҐ°
+     mov     al,es:[di] ; нова дължина на паролата
+     call    save_buf	; запис на променения вече буфер
 
-     ; Ї°Ё ®ІЄ«ѕ·ў ­Ґ ­  ®Ў« ±І
-     ; ­ ¬Ё° ­Ґ ­  Ї®­Ґ Ґ¤Ё­ Ґ«Ґ¬Ґ­І
-     ; Ё­ ·Ґ Ё§І°Ёў ­Ґ ­  ®Ў« ±І
+     ; при отключване на област
+     ; намиране на поне един елемент
+     ; иначе изтриване на област
 lock_dom_err:  ;      dlock_cod   =  26
      ret
 ;================================================
@@ -127,8 +127,8 @@ lock_chk3:
 ;================================================
 lock_arch:
 
-     ;­ ¬Ё° ­Ґ ­  Ї®­Ґ Ґ¤­  ®Ў« ±І
-     ; Ё­ ·Ґ ±є§¤ ў ­Ґ ­  ®Ў« ±І
+     ;намиране на поне една област
+     ; иначе създаване на област
 
      call    find_ipt
      jc      lock_arch5 	;
@@ -153,8 +153,8 @@ lock_arch1:
      mov     cx,[si].dom_root
      jcxz    lock_arch5 	; some error on creation
      mov     bx,cx
-     ; Ї°Ё ®ІЄ«ѕ·ў ­Ґ ­   °µЁў
-     ; ­ ¬Ё° ­Ґ ­  Ї®­Ґ Ґ¤­  ®Ў« ±І
+     ; при отключване на архив
+     ; намиране на поне една област
 lock_arch2:
      mov     bx,[bx].handle	; offset of the main index path
      test    pb [bx].lock_offs,0ffh
@@ -179,9 +179,9 @@ lock_arch5:
 
 commit:
      les     ax,[bp].dword1
-     call    f_search_es		;  ЄІЁўҐ­ Ё«Ё ­Ґ
-     jc      commit_z			; ­Ґ Ґ ­ «Ё·Ґ­ ў Ї ¬ҐІІ 
-     mov     si,bx	;si -  ґ ©«®ў іЄ § ІҐ«
+     call    f_search_es		; активен или не
+     jc      commit_z			; не е наличен в паметта
+     mov     si,bx	;si -  файлов указател
 
      call    dos_f1
      dw      6800h,lr1		;
@@ -192,7 +192,7 @@ commit_z:
 
 share_state:
      les     ax,[bp].dword1
-     call    f_search_es		;  ЄІЁўҐ­ Ё«Ё ­Ґ
+     call    f_search_es		; активен или не
      mov     al,2
      jc      not_in_mem
      dec     ax 		; ax=1	- mask
@@ -204,17 +204,17 @@ not_in_mem:
 
 arch_inf:
      mov     ax,[bx].item_key
-     or      ax,ax	;  Ї«ЁЄ ¶Ёї 0
+     or      ax,ax	; апликация 0
      je      arch_s
 
      mov     ax,[bx].item_key+2
-     or      ax,ax	; Ґ«Ґ¬Ґ­І   0
+     or      ax,ax	; елемент   0
      je      arch_s
 
-     mov     ax,[bx].handle  ; ¬« ¤ёЁ ЎЁІ 1  - ± ¬® §  ·ҐІҐ­Ґ
+     mov     ax,[bx].handle  ; младши бит 1  - само за четене
      and     ax,1
-     je      arch_s	; § Ї §ў І ±Ґ ± ¬® ҐІЁЄҐІЁІҐ ­   °µЁўЁ
-			; ®Іў®°Ґ­Ё ± ¬® §  ·ҐІҐ­Ґ
+     je      arch_s	; запазват се само етикетите на архиви
+			; отворени само за четене
 
      mov     ax,[bx].item_key
      stosw
@@ -235,35 +235,35 @@ arch_s:
 
 getl:
      les     bx,[bp].dword1	; first parametter
-     mov     cx,-1		; ±Єє±їў ­Ґ ¤® 0
+     mov     cx,-1		; скъсяване до 0
      db      0b8h		; mov ax,#
 setl_0:
-     xor     cx,cx		; ±Єє±їў ­Ґ ¤® 0
+     xor     cx,cx		; скъсяване до 0
      mov     dx,cx
      mov     ax,setlen_cod
 
-; Ґ¬і« ¶Ёї ­  Ї°ҐЄє±ў ­Ґ 2F, ў±Ґ Ґ¤­® ·Ґ Ґ Ї®ўЁЄ ­®
+; емулация на прекъсване 2F, все едно че е повикано
 ;
-emul_2f:			; ўє§ў° ІҐ­  ¤°Ґ± ў ±ІҐЄ 
+emul_2f:			; възвратен адрес в стека
      push    bx
      push    si
-     push    di 		; § ЇЁ± ­  °ҐЈЁ±І°ЁІҐ
+     push    di 		; запис на регистрите
      push    dx
      push    cx
-     mov     cx,es		; Ї°ЁЈ®Іўї­Ґ ­  ES §  § ЇЁ±
+     mov     cx,es		; приготвяне на ES за запис
      mov     di,sp
-     xchg    cx,ss:[di+10]	; ®І¬Ґ±Іў ­Ґ ў Є®¤®ўЁї ±ҐЈ¬Ґ­І
+     xchg    cx,ss:[di+10]	; отместване в кодовия сегмент
      push    cs 		;\
-     push    cx 		; Їє«Ґ­  ¤°Ґ± ­  ў°є№ ­Ґ
+     push    cx 		; пълен адрес на връщане
      jmp     intro
 
 ;================================================
-;  ¬Ґ±ІҐ­Ґ ­  Ґ«Ґ¬Ґ­І ў ±є№  ®Ў« ±І
+;  местене на елемент в съща област
 ;
 movelement:
      call    getl
-     ; SI  ±®·Ё ґ ©«®ўЁї ®ЇЁ± ІҐ«
-     ; Їє°ў® ­ ¬Ё° ­Ґ ¤є«¦Ё­ І  ­  Ґ«Ґ¬Ґ­І  ®І  °µЁў 
+     ; SI  сочи файловия описател
+     ; първо намиране дължината на елемента от архива
      jc      move_errors
 
      or      ax,dx
@@ -273,16 +273,16 @@ movelement:
      jc      move_errors
      mov     di,bx
      mov     cx,[bp].dword3
-     jcxz    del_dest	; Ё±І®·­ЁЄ  Ґ Ї° §Ґ­
+     jcxz    del_dest	; источника е празен
      les     bx,[bp].dword1
      les     bx,es:[bx].parm_y
-     push    es 	; ­®¬Ґ° ­  Ґ«Ґ¬Ґ­І  Ё±І®·­ЁЄ
+     push    es 	; номер на елемента источник
      push    bx
      les     bx,[bp].dword2
-     push    es 	; ­®¬Ґ° ­  Ґ«Ґ¬Ґ­І  Ї°ЁҐ¬­ЁЄ
+     push    es 	; номер на елемента приемник
      push    bx
      push    ds
-     push    di 	;  ¤°Ґ± ­  ®ЇЁ± ІҐ«ї §  ЇєІї ¤® Ґ«Ґ¬Ґ­І 
+     push    di 	; адрес на описателя за пътя до елемента
      call    indexel_move
 
 move_errors?:
@@ -304,22 +304,22 @@ del_dest:    ; erase destination element
 
 l4read:
      les     ax,[bp].dword1
-     call    find_file_es	; ­ ¬Ё° ­Ґ ­   °µЁў
+     call    find_file_es	; намиране на архив
      jc      move_errors
      les     ax,[bp].dword2
-     call    block_es		;­ ¬Ё° ­Ґ ­  Ў«®Є
+     call    block_es		;намиране на блок
      jc      move_errors
      mov     di,blk_len-1
      and     di,[bp].dword3
-     les     ax,[bx+di] 	; Ї°®·ЁІ ­Ґ ­  4 Ў ©І 
+     les     ax,[bx+di] 	; прочитане на 4 байта
      mov     dx,es
      ret
 
-; Ё­ґ®°¬ ¶Ёї §    °µЁў
-; Є«ѕ·, ¤°Ґ± §  Ё¬ҐІ®,
+; информация за  архив
+; ключ,адрес за името,
 info_arch:
      les     ax,[bp].dword1
-     call    find_file_es	; ­ ¬Ё° ­Ґ ­   °µЁў
+     call    find_file_es	; намиране на архив
      mov     cx,0
      mov     ax,cx
      mov     dx,cx
@@ -356,9 +356,9 @@ info_exn:
      mov     dx,es
      ret
 
-get_file_name:		; ў§Ґ¬ ­Ґ ­  Ё¬ҐІ® ­  ґ ©« ®І  ±є®ІўҐІҐ­ Ё±І®·­ЁЄ
-     call    free_name	; § ЇЁ± ®І ±ЇЁ±єЄ  ­  Ё¬Ґ­ І 
-			; BX - ®І¬Ґ±Іў ­Ґ,  CX - ±ҐЈ¬Ґ­І
+get_file_name:		; вземане на името на файл от  съответен источник
+     call    free_name	; запис от списъка на имената
+			; BX - отместване,  CX - сегмент
      pop     si 	; ret adr
      les     di,[bp].dword1	;old address of the name
      inc     bx
@@ -369,7 +369,7 @@ get_file_name:		; ў§Ґ¬ ­Ґ ­  Ё¬ҐІ® ­  ґ ©« ®І  ±є®ІўҐІҐ­ Ё±І®·­ЁЄ
      mov     dx,name_size
      mov     cx,es
      or      cx,di
-     jne     move_name	; Ё¬ҐІ® Ґ ў Ї ¬ҐІІ 
+     jne     move_name	; името е в паметта
 	     ; read first  if element is in sys_arch
      push    cx 	; =0
      push    cx 	; offset in element
@@ -386,7 +386,7 @@ get_file_name:		; ў§Ґ¬ ­Ґ ­  Ё¬ҐІ® ­  ґ ©« ®І  ±є®ІўҐІҐ­ Ё±І®·­ЁЄ
      mov     ah,0	; self func
      push    cs 	; self codseg
      push    si
-     jmp     readelm	; ·ҐІҐ­Ґ ­ · «®І® ­  Ґ«Ґ¬Ґ­І
+     jmp     readelm	; четене началото на елемент
 move_name:
      push    es
      push    di 	; from adr
@@ -395,41 +395,41 @@ move_name:
      xor     ax,ax
      push    ax 	;=0
      push    [bp].dword3; len
-     mov     al,gpath_cod	;  Є® Ґ Ё¬Ґ - ®ЇЁІ §  ў§Ґ¬ ­Ґ ­  ЇєІї
-     cmp     pb es:[di],drv_type	; ¤° ©ўҐ° ?
+     mov     al,gpath_cod	; ако е име - опит за вземане на пътя
+     cmp     pb es:[di],drv_type	; драйвер ?
      jne     is_a_path
-     mov     al,lmove_cod	;  Є® Ґ ¤° ©ўҐ°  - Ї°Ґ¬Ґ±Іў ­Ґ
+     mov     al,lmove_cod	; ако е драйвер  - преместване
 is_a_path:
      push    cs
      push    si
-     jmp     intro		; Ё§ўє°ёў ­Ґ
+     jmp     intro		; извършване
 
-f_search_es:		   ;  ЄІЁўҐ­ Ё«Ё ­Ґ
+f_search_es:		   ; активен или не
      mov     dx,es
-f_search:		;  ЄІЁўҐ­ Ё«Ё ­Ґ
-     call    af_search	;  ЄІЁўҐ­
-     jnc     close_it	; ¤  - ¤  ±Ґ § Іў®°Ё
-     call    uf_search	; ­Ґ ЄІЁўҐ­
+f_search:		; активен или не
+     call    af_search	; активен
+     jnc     close_it	; да - да се затвори
+     call    uf_search	; неактивен
 close_it:
      ret
 
-; ° Ў®І  ±  °µЁў - Ё§Ў®°
+; работа с архив - избор
 ;
 open:
      les     ax,[bp].dword2 ; file label
-     call    f_search_es    ;  ЄІЁўҐ­ Ё«Ё ­Ґ
+     call    f_search_es    ; активен или не
      jc      not_open_yet
-     or      ax,dx	; ±Ё±ІҐ¬Ґ­
+     or      ax,dx	; системен
      pushf
      call    close_file
      popf		;
      jne     not_open_yet
-     call    close_sys	; ¤  - ¤  ±Ґ § Іў®°їІ ў±Ё·ЄЁ  ўІ®¬ ІЁ·­Ё  °µЁўЁ
+     call    close_sys	; да - да се затворят всички автоматични архиви
 not_open_yet:
      call    pre_chk	;  try if nessesary to close 1 sysarch chiled
-			;  Є® Ґ ­Ґ®Ўµ®¤Ё¬® § Іў °ї 1  ўІ®¬ ІЁ·Ґ­
+			; ако е необходимо затваря 1 автоматичен
      jnc     not_too_many
-     mov     al,too_many_fil   ; Іўє°¤Ґ ¬­®Ј® ­Ґ ўІ®¬ ІЁ·­Ё
+     mov     al,too_many_fil   ; твърде много неавтоматични
      db      0b9h
 not_fullpt:
      mov     al,path_not_full
@@ -440,27 +440,27 @@ such_names:
 
 exit_only:
      ret
-; Ї®­Ґ 2 § ЇЁ±  ± Ё¬Ґ­  ±  ±ў®Ў®¤­Ё
+; поне 2 записа с имена са свободни
 not_too_many:
      mov     cx,[bp].dword3
-     jcxz    exit_only	;  Є® ¤є«¦Ё­ І  ­  Ё¬ҐІ® Ґ =0 - § Іў °ї­Ґ ­  ґ ©« 
+     jcxz    exit_only	; ако дължината на името е =0 - затваряне на файла
 
-     call    get_file_name	; ­ї¬  §­ ·Ґ­­ЁҐ ®І Єє¤Ґ
-     jc      exit_only	;  Є® Ё¬  Ј°ҐёЄ 
+     call    get_file_name	; няма значенние от къде
+     jc      exit_only	; ако има грешка
      or      ax,ax
-     jz      exit_only	; ¤є«¦Ё­ І  ­  Ё¬ҐІ® Ґ 0« 
+     jz      exit_only	; дължината на името е 0ла
 
-     les     di,[bp].dword1	; ­®ў  ¤°Ґ± ­  Ё¬ҐІ®
+     les     di,[bp].dword1	; нов адрес на името
      dec     di
-     stosb		; inc di  § ЇЁ± ­  ¤є«¦Ё­ І 
+     stosb		; inc di  запис на дължината
      mov     si,di
      mov     bx,ax
-     mov     es:[bx+di],ah ; asciiz string   - 0 ­ Є° ї ±Ї®°Ґ¤ „Ћ‘
-     mov     ax,'\:'            ; Ї°®ўҐ°Є  §  Їє«­®І  ­  Ё¬ҐІ®-¤° ©ўҐ° 
+     mov     es:[bx+di],ah ; asciiz string   - 0 накрая според ДОС
+     mov     ax,'\:'            ; проверка за пълнота на името-драйвера
      inc     di
      scasw		   ; cmp ax,es:[di]
      jne     not_fullpt
-     call    name_srch	; Ї°®ўҐ°Є  §  ¤іЎ«Ё° ­Ґ ­  Ё¬ҐІ®
+     call    name_srch	; проверка за дублиране на името
      je      such_names
      call    open_arch
      jc      exit_only
@@ -471,10 +471,10 @@ not_too_many:
      mov     dx,es
      rcl     ax,1	; handle*2 + shared_flag
      xchg    ax,di
-     call    uf_push	; ¤®Ў ўї­Ґ Єє¬ ±ЇЁ±єЄ  ­  ­Ґ ЄІЁў­ЁІҐ ґ ©«®ўҐ
+     call    uf_push	; добавяне към списъка на неактивните файлове
 
      mov     cx,offset item_ins
-     push    cx 	; ¤®Ў ўї­Ґ Єє¬ ±ЇЁ±єЄ  ­®ў®І® Ё¬Ґ ­  ґ ©«
+     push    cx 	; добавяне към списъка новото име на файл
 with_names_cx:
      pop     cx
 with_names:
@@ -489,19 +489,19 @@ with_names:
 
 open_arch:
 	 ; or driver
-     mov     ax,-1	; driver's handle  Ї® Ї®¤° §ЎЁ° ­Ґ
+     mov     ax,-1	; driver's handle  по подразбиране
      push    ds
      push    es
      pop     ds
-     cmp     pb [si],drv_type	;  ­ Ё±ІЁ­  «Ё Ґ і±І°®©±Іў®
-     je      open_arch3 	 ; ¤° ©ўҐ° «Ё Ґ
-	     ;	­Ґ Ґ - §­ ·Ё Ґ ґ ©«
+     cmp     pb [si],drv_type	;  наистина ли е устройство
+     je      open_arch3 	 ; драйвер ли е
+	     ;	не е - значи е файл
 
-     mov     cx,[bp+2].dword3	; cx=0  Є® Ґ §  ·ҐІҐ­Ґ Ё ЇЁ± ­Ґ
+     mov     cx,[bp+2].dword3	; cx=0 ако е за четене и писане
      jcxz    open_arch2
 
-     mov     dx,0001h	;  Є® ґ ©«єІ ­Ґ ±є№Ґ±Іўіў  - Ј°ҐёЄ 
-     xor     cx,cx	;  =0  ўЁ­ ЈЁ !!!
+     mov     dx,0001h	; ако файлът не съществува - грешка
+     xor     cx,cx	;  =0  винаги !!!
      mov     bx,0010000000100000b      ; share - deny none
 	     ;	fedcba9876543210
      call    dos_f
@@ -545,8 +545,8 @@ free_name:
      mov     bx,[si].free_listp
      ret
 
-; Ї°®ўҐ°Є  §  0 Ї ° ¬ҐІє°
-; Ї°Ё ±єўЇ ¤Ґ­ЁҐ - Ё§µ®¤ ®І ґ-ї
+; проверка за 0 параметър
+; при съвпадение - изход от ф-я
 chk0:
      mov     dx,[bp].dword3+2
      mov     ax,[bp].dword3
@@ -568,9 +568,9 @@ upcased:
      lodsb
      cmp     al,'z'
      jbe     lat_ltr
-     cmp     al,'ї'
+     cmp     al,0BFh     ; 'я' (MIK)
      ja      no_ltr
-     cmp     al,' '
+     cmp     al,0A0h     ; 'а' (MIK)
      jb      no_ltr
      jmp     short yes_ltr
 lat_ltr:
@@ -583,7 +583,7 @@ no_ltr:
      loop    upcased
      ret
 
-; Іє°±Ґ­Ґ ­  Ё¬Ґ ў ±ЇЁ±єЄ  ­  Ё¬Ґ­ І 
+; търсене на име в списъка на имената
 ;
 name_srch:
      lea     di,[si-1]
@@ -608,7 +608,7 @@ next_namez:
 same_names:
      ret
 
-; Їє«Ґ­ ЇєІ ¤®  °µЁў
+; пълен път до архив
 ;
 get_path:
      mov     di,offset start-1
@@ -694,7 +694,7 @@ movemem:
      xchg    ax,dx
      ret
 
-; Є®ЇЁ° ­Ґ ­  ASCIIZ ±І°Ё­Ј
+; копиране на ASCIIZ стринг
 zcopy:
      lodsb
      stosb
@@ -705,14 +705,14 @@ zcopy:
 
 ;===============================================================
 ; closes all open files and set old vector for int2f
-; ®±ў®Ў®¦¤ ў ­Ґ ­  ®Іў®°Ґ­ЁІҐ ґ ©«®ўҐ
-; Ё ў°є№ ­Ґ  Є® Ґ ўє§¬®¦­® ­  ±І °ЁІҐ ўҐЄІ®°Ё
+; освобождаване на отворените файлове
+; и връщане ако е възможно на старите вектори
 ;
 self_quit:
      mov     ax,cs
      call    close_sysz ;
      dec     ax 	;
-     call    close_sysz ; § Іў °ї­Ґ ­  ґ ©«®ўҐІҐ
+     call    close_sysz ; затваряне на файловете
      call    close_sys	;
      mov     ax,offset try
      mov     dx,cs
@@ -720,8 +720,8 @@ self_quit:
      mov     es,bx
      les     bx,es:my_int*4
      mov     di,es
-     call    cmp2z	; ўҐЄІ®°єІ Ї®±«Ґ¤Ґ­ «Ё Ґ
-     jne     not_on_top ; ­Ґ
+     call    cmp2z	; векторът последен ли е
+     jne     not_on_top ; не
      push    ds       ; prepare for release memory
      push    ds       ; prepare for release memory
      lds     dx,pd cs:v_old
@@ -735,7 +735,7 @@ my_return:
      pop     ax
      pop     ds
      ret
-not_on_top:		; ­Ґ Ґ Ї®±«Ґ¤Ґ­
+not_on_top:		; не е последен
      mov     al,non_removable
      jmp     set_err2
 
@@ -748,11 +748,11 @@ ill_fun:
      jmp     set_err2
 
 ;===============================================================
-; ґ-¶ЁЁ Ї°Ґ¤ЁёҐ­-±«Ґ¤ў №
+; ф-ции предишен-следващ
 ;
 prevnext:
      mov     Ax,[bp+2].dword2
-     cmp     Ax,8	; ®Ў№® ±  8
+     cmp     Ax,8	; общо са 8
      jae     ill_fun
 
      push    ds
@@ -766,7 +766,7 @@ prevnext:
      and     ax,[bp+2].dword2
      dec     ax
      cwd
-     add     ax,cx	; Є° ·Є  ў ±є®ІўҐІ­ І  Ї®±®Є 
+     add     ax,cx	; крачка в съответната посока
      adc     dx,bx
      mov     [bp].dword3,ax	; number searching for
      mov     [bp+2].dword3,dx	; element or domain
@@ -796,26 +796,26 @@ prv_dom?:
      jcxz    nxt_err		; cf = 1  on this way
      mov     bx,cx
      mov     cx,[bx].handle	; offset of the main index path
-     jcxz    nxt_err1		;  °µЁўєІ Ґ Ї° §Ґ­ !!!!!
+     jcxz    nxt_err1		; архивът е празен !!!!!
      mov     di,cx
      mov     bx,[bp+2].dword2	; in BX tree_func_num
 do_prvnxt:
      mov     cx,ds
      les     ax,[bp].dword3
      mov     dx,es
-     call    tree_func		; Ё§Їє«­їў ­Ґ ­  1 ®І 4ІҐ ґ-¶ЁЁ
+     call    tree_func		; изпълняване на 1 от 4те ф-ции
      jc      nxt_err
 prvnxt_endz:
      les     di,[bp].dword1	; dsc_addr
      mov     bx,[bp].dword2	; bx = 0 / 4
-     mov     es:[di+bx].parm_x,ax	; ў°є№ ­Ґ ­  °Ґ§і«І І  ў ®ЇЁ± ІҐ«
+     mov     es:[di+bx].parm_x,ax	; връщане на резултата в описател
      mov     es:[di+bx+2].parm_x,dx
 nxt_err:
      ret
 
 nxt_err1:    ; if domain does not exist
 	     ; but we searsh for empty elements / domains
-	     ; ў ¦ І ± ¬® §  Ї° §­Ё
+	     ; важат само за празни
      mov     al,[bp+2].dword2
      shr     al,1
      jnc     prvnxt_end
@@ -833,15 +833,15 @@ prvnxt_arm:
      jmp     short do_prvnxt
 
 ;===============================================================
-; Ё­±І «Ё° ­Ґ ­  ўµ®¤­Ё І®·ЄЁ
+; инсталиране на входни точки
 ;
 self_instal:
-     les     di,[bp].dword1	; Їє°ўЁ Ї ° ¬ҐІє°
+     les     di,[bp].dword1	; първи параметър
      mov     ax,offset intro
      stosw
      mov     ax,cs
      stosw
-     les     di,[bp].dword2	; ўІ®°Ё
+     les     di,[bp].dword2	; втори
      mov     ax,offset unit_funcs
      stosw
      mov     ax,cs
@@ -849,7 +849,7 @@ self_instal:
      ret
 
 ;===============================================================
-; Ї°®¶Ґ¤і°  §  ў§Ґ¬ ­Ґ ­  ±І Іі±  ­  Ї®±«Ґ¤­ І  ®ЇҐ° ¶Ёї
+; процедура за вземане на статуса на последната операция
 ;
 get_status:
      mov     al,0
@@ -869,7 +869,7 @@ bad_write:
      stc		; cf = 1
      retf
 ;===============================================================
-; Ї°®ўҐ°Є  §  ­ «Ё·­®±І ў Ї ¬ҐІІ 
+; проверка за наличност в паметта
 ;
 present:
      mov     si,cs
@@ -881,8 +881,8 @@ present:
      jmp     set_err
 
 ;===============================================================
-; Ї°®¶Ґ¤і°  §  Ї°®ўҐ°Є  ¤ «Ё І®·Є І  Ґ ®№Ґ ў Ё­ІҐ°ў « 
-; Ї°Ё Ї®±®Є  ­ Ї°Ґ¤  ­ ¤ї±­® ­ ¤®«і
+; процедура за проверка дали точката е още в интервала
+; при посока напред  надясно надолу
 ;
 chk_end:
      mov     bx,dsc_ofs
@@ -908,26 +908,26 @@ sameitem:
      les     di,[bp].dword2
      jmp     short same_chk
 
-; Ї°®¶Ґ¤і°  §  Ї°®ўҐ°Є  ¤ «Ё І®·Є І  Ґ ®№Ґ ў Ё­ІҐ°ў « 
-; Ї°Ё Ї®±®Є  ­ § ¤  ­ «їў® ­ Ј®°Ґ
+; процедура за проверка дали точката е още в интервала
+; при посока назад  наляво нагоре
 ;
 chk_begin:
      call    chk_end
      cmc
      ret
 
-spr_fn_ex =  [bp-4]	; Ї°®¶Ґ¤і°  §  Ё§µ®¤
-spr_init  =  spr_fn_ex-2; Ї°®¶Ґ¤і°  §  Ё­Ё¶Ё «Ё§ ¶Ёї
-copy_func =  spr_init-2 ; Ї°®¶Ґ¤і°  §  Є®ЇЁ° ­Ґ ­  Ї®¤Ї°®±І° ­±Іў®
-step_func =  copy_func-2; Ї°®¶Ґ¤і°  §  ­ ¬Ё° ­Ґ ­  ±«Ґ¤ў №/  Ґ«Ґ¬Ґ­І/®Ў« ±І
-temp_dsc  = step_func-16; ў°Ґ¬Ґ­Ґ­ ¤Ґ±Є°ЁЇІ®° -  Є® ±Ґ ­ «®¦Ё
+spr_fn_ex =  [bp-4]	; процедура за изход
+spr_init  =  spr_fn_ex-2; процедура за инициализация
+copy_func =  spr_init-2 ; процедура за копиране на подпространство
+step_func =  copy_func-2; процедура за намиране на следващ/а елемент/област
+temp_dsc  = step_func-16; временен дескриптор - ако се наложи
 
-copy_fn   =  temp_dsc-2 ; ­®¬Ґ° ­  ґ-¶Ёї, Є®їІ® Є®ЇЁ°  Ї®¤Ї°®±І° ­±Іў®
-dsc_ofs   =  copy_fn-2	; ®І¬Ґ±Іў ­Ґ ў ¤Ґ±Є°ЁЇІ®° 
-elem_cnt  =  dsc_ofs-4	; Ў°®ї· ­  Ґ«Ґ¬Ґ­ІЁІҐ
-step_fn   =  elem_cnt-2 ; ­®¬Ґ° ­  ґ-¶Ёї, Є®їІ® Іє°±Ё ±«Ґ¤ў №
-chk_v	  =  step_fn-2	; Ї°Ё­ ¤«Ґ¦­®±І Єє¬ Ё­ІҐ°ў « 
-temp_pnt  =  chk_v-4	; ў°Ґ¬Ґ­­® § Ї §ў ­Ґ ­  ­ · «­®І® ±є±І®ї­ЁҐ
+copy_fn   =  temp_dsc-2 ; номер на ф-ция, която копира подпространство
+dsc_ofs   =  copy_fn-2	; отместване в дескриптора
+elem_cnt  =  dsc_ofs-4	; брояч на елементите
+step_fn   =  elem_cnt-2 ; номер на ф-ция, която търси следващ
+chk_v	  =  step_fn-2	; принадлежност към интервала
+temp_pnt  =  chk_v-4	; временно запазване на началното състояние
 
 copy_arch:
      mov     ax,copydom_cod
@@ -943,7 +943,7 @@ copy_it:
 ;    int     3
 
 
-     push    ax 	; copy_fn	­®¬Ґ° ­  ґі­Є¶Ёї
+     push    ax 	; copy_fn	номер на функция
      push    bx 	; dsc_ofs
      call    cx 	; initialize  all slots
 
@@ -960,34 +960,34 @@ copy_it:
      mov     si,es
 
      dwinc
-     call    cx 	; ­ Єє¤Ґ
+     call    cx 	; накъде
      les     di,[bp].dword2
-     les     di,es:[di+bx]	; ­ · «­® Ї®«®¦Ґ­ЁҐ
-     jbe     non_dn	; ­ Ї°Ґ¤
+     les     di,es:[di+bx]	; начално положение
+     jbe     non_dn	; напред
      dec     bx
-     dec     bx 	; ­ § ¤
+     dec     bx 	; назад
      mov     cx,offset chk_begin
 non_dn:
-     dec     bx 	; Їє«­Ё Ґ«Ґ¬Ґ­ІЁ  ¤  ±Ґ Іє°±їІ
+     dec     bx 	; пълни елементи  да се търсят
      pop     ax
      push    bx 	; step_fn
      push    cx 	; chk_v
-     push    si 	; temp_pnt+2  \ Є І® Ї®«Ґ ў dsc1\
-     push    ax 	; temp_pnt    /° Ў®І­Ё Є«ҐІЄЁ	/
-     push    si 	;  \ ­ · «­® Ї®«®¦Ґ­ЁҐ ­  Ї®«Ґ ў dsc1
+     push    si 	; temp_pnt+2  \ като поле в dsc1\
+     push    ax 	; temp_pnt    /работни клетки	/
+     push    si 	;  \ начално положение на поле в dsc1
      push    ax 	;  /
-     push    es 	; \§ Ї §ў ­Ґ ў°Ґ¬Ґ­­® ­  ­ · «­®І® Ї®«®¦Ґ­ЁҐ
-     push    di 	; /				ў dsc2
+     push    es 	; \запазване временно на началното положение
+     push    di 	; /				в dsc2
 
 copy_lp:
-     call    step_func		; Є° ·Є  ¤® ±«Ґ¤ў № Їє«Ґ­
+     call    step_func		; крачка до следващ пълен
      jc      end_copy
      mov     cx,ax
      and     cx,dx
-     inc     cx 		; ­Ґ«  ?=-1
-     je      end_copy1		; ¤ 
-     call    chk_v		; Ё§ўє­ Ё­ІҐ°ў « 
-     jae     end_copy1		; ¤ 
+     inc     cx 		; нел  ?=-1
+     je      end_copy1		; да
+     call    chk_v		; извън интервала
+     jae     end_copy1		; да
      mov     cx,ax
      mov     si,dx		; si:cx := dx:ax
      xchg    cx,temp_pnt
@@ -998,23 +998,23 @@ copy_lp:
      call    copy_func
 
      pushf
-     add     elem_cnt,ax	; Ї°ЁЎ ўї­Ґ Ў°®ї ­  Ї°ҐЄ®ЇЁ° ­ЁІҐ
-     adc     elem_cnt+2,dx	; Ґ«Ґ¬Ґ­ІЁ
+     add     elem_cnt,ax	; прибавяне броя на прекопираните
+     adc     elem_cnt+2,dx	; елементи
      popf
      jc      end_copy
      jmp     short copy_lp
 
 end_copy1:
      mov     bx,dsc_ofs 	;
-     les     di,[bp].dword2	; ўє§±І ­®ўїў ­Ґ ­  ¤Ґ±Є°ЁЇІ®°ЁІҐ
+     les     di,[bp].dword2	; възстановяване на дескрипторите
      pop     es:[di+bx] 	;
      pop     es:[di+bx+2]	;
      les     di,[bp].dword1	;
      pop     es:[di+bx] 	;
      pop     es:[di+bx+2]	;
-;    call    spr_fn_ex		; Ё§ўЁЄў ­Ґ ­  Ї°®¶Ґ¤і° І  §  Ё§µ®¤ V
+;    call    spr_fn_ex		; извикване на процедурата за изход V
 
-end_copy:			; ў Ї®ўҐ·ҐІ® ±«і· Ё Ґ І®§Ё  ¤°Ґ±
+end_copy:			; в повечето случаи е този адрес
      les     ax,elem_cnt
      mov     dx,es
      lea     sp,spr_fn_ex+2
@@ -1023,13 +1023,13 @@ end_copy:			; ў Ї®ўҐ·ҐІ® ±«і· Ё Ґ І®§Ё  ¤°Ґ±
 ;-----------------------------------------------------------
 init_AC:
      mov     step_func,offset step_funcN
-;    mov     spr_fn_ex,offset end_copy	; Ё§ўЁЄў ­Ґ ­  Ї°®¶Ґ¤і° І  §  Ё§µ®¤ V
+;    mov     spr_fn_ex,offset end_copy	; извикване на процедурата за изход V
      mov     copy_func,offset copy_funcN
      ret
 ;-----------------------------------------------------------
 init_dc:
      mov     step_func,offset step_funcN
-;    mov     spr_fn_ex,offset end_copy	; Ё§ўЁЄў ­Ґ ­  Ї°®¶Ґ¤і° І  §  Ё§µ®¤ V
+;    mov     spr_fn_ex,offset end_copy	; извикване на процедурата за изход V
      mov     copy_func,offset copy_func1
      ret
 ;-----------------------------------------------------------
@@ -1065,7 +1065,7 @@ copy_func_ok:
      ret
 ;-----------------------------------------------------------
 step_funcN:
-     mov     ax,step_fn 	; ўЁ¤ ­  Є° ·Є І 
+     mov     ax,step_fn 	; вид на крачката
 
 step_funcZ:
      les     di,[bp].dword1
@@ -1075,23 +1075,23 @@ step_funcZ_:
      push    di
      push    cs
      push    bx
-     jmp     unit_funcz 	; Є° ·Є  ¤® ±«Ґ¤ў № Їє«Ґ­
+     jmp     unit_funcz 	; крачка до следващ пълен
 ;-----------------------------------------------------------
 ; read_mult:			  ;	read multiple  Rmulty_cod   =  24
-;1. ­ ¬Ё° ­Ґ ­  ±«Ґ¤ў №  ®Ў« ±І 			  1111111
-;2. Ї°®ўҐ°Є  §  ў «Ё¤­®±І ­  Ё­ІҐ°ў « 
-;     Є® ­Ґ Ґ ў «Ё¤Ґ­ - Є° © ­  Ї°®¶Ґ¤і° І 
-;3. Ё§·Ё±«їў ­Ґ ­  ®І¬Ґ±Іў ­Ґ-®Ў« ±І
-;   Ё§Ї° № ­Ґ ­  ®І¬Ґ±Іў ­ҐІ® ў ЎіґҐ° 
-;4.  ­ ¬Ё° ­Ґ ­  ±«Ґ¤ў № Ґ«Ґ¬Ґ­І		444444
-;5.  Ї°®ўҐ°Є  §  ў «Ё¤­®±І ­  Ё­ІҐ°ў « 
-;     Є® ­Ґ Ґ ў «Ё¤Ґ­ - Ї°Ґµ®¤ Єє¬ І®·Є  1		  1111111
-;6.  Ё§·Ё±«їў ­Ґ ­  ®І¬Ґ±Іў ­Ґ-Ґ«Ґ¬Ґ­І
-;    Ё§Ї° № ­Ґ ­  ®І¬Ґ±Іў ­ҐІ® ў ЎіґҐ° 
-;7.  ­ ¬Ё° ­Ґ ¤є«¦Ё­ І  ­  Ґ«Ґ¬Ґ­І
-;    Ё§Ї° № ­Ґ ­  ¤є«¦Ё­ І  ў ЎіґҐ° 
-;8.  Ё§Ї° № ­Ґ ­  ¤ ­­ЁІҐ ­  Ґ«Ґ¬Ґ­І  ў ЎіґҐ° 
-;		      - Ї°Ґµ®¤ Єє¬ І®·Є  4	444444
+;1. намиране на следваща област 			  1111111
+;2. проверка за валидност на интервала
+;    ако не е валиден - край на процедурата
+;3. изчисляване на отместване-област
+;   изпращане на отместването в буфера
+;4.  намиране на следващ елемент		444444
+;5.  проверка за валидност на интервала
+;    ако не е валиден - преход към точка 1		  1111111
+;6.  изчисляване на отместване-елемент
+;    изпращане на отместването в буфера
+;7.  намиране дължината на елемент
+;    изпращане на дължината в буфера
+;8.  изпращане на данните на елемента в буфера
+;		      - преход към точка 4	444444
 ;
 ;
 ;
@@ -1106,7 +1106,7 @@ buf_posi	=	wrm_dsc-4
 elem_len	=	buf_posi-4
 
 write_mul:			;     write multiple Wmulty_cod   =  25
-; 1. § Ї®¬­ї­Ґ ­  Ј®°­Ёї «їў єЈє«
+; 1. запомняне на горния ляв ъгъл
 
      les     bx,[bp].dword2
 
@@ -1124,9 +1124,9 @@ write_mul:			;     write multiple Wmulty_cod   =  25
      push    es
      push    bx 	;cbb adr on top
 ;
-; 2. ў§Ґ¬ ­Ґ ­  ­®¬Ґ° ­  Ґ«Ґ¬Ґ­І
-;      Є® =-1  І®  ­®¬Ґ°єІ ±«Ґ¤ ­ҐЈ® Ґ ­®¬Ґ° ­  ®Ў« ±І + ®І¬Ґ±Іў ­Ґ
-;		±«Ґ¤ў  І®·Є  2
+; 2. вземане на номер на елемент
+;     ако =-1  то  номерът след него е номер на област + отместване
+;		следва точка 2
 get_dom_num:
      call    getnumber
      inc     di
@@ -1139,9 +1139,9 @@ get_dom_num:
      or      di,di
      je      get_dom_num	;elem_num read to continue
 ;    int     3
-; 3. Ё§·Ё±«їў  ±Ґ ­®¬Ґ°єІ ­  Ґ«Ґ¬Ґ­І
+; 3. изчислява се номерът на елемент
 ;
-; 4. ў§Ґ¬  ±Ґ ¤є«¦Ё­ 
+; 4. взема се дължина
 
      call    getnumber
      inc     di
@@ -1151,13 +1151,13 @@ get_dom_num:
      mov     elem_len,ax
      mov     elem_len+2,dx
 
-; Ї°Ґ¤ў °ЁІҐ«­® Ё§І°Ёў ­Ґ ­  Ґ«Ґ¬Ґ­І 
+; предварително изтриване на елемента
      les     bx,[bp].dword2	; first parametter - address of element
      call    setl_0
      jc      error_dom_xxxx
 
 ;
-; 5. ў§Ґ¬ І ±Ґ ¤ ­­ЁІҐ ­  Ґ«Ґ¬Ґ­І 
+; 5. вземат се данните на елемента
 
      les     bx,[bp].dword1
      push    es
@@ -1233,7 +1233,7 @@ read_mult:			;     read multiple  Rmulty_cod   =  24
      MOV     pw ES:[BX+2].PARM_O,ax	; end of BUFFER
      MOV     pw ES:[BX+2],0000H  ; EMPTY BUFFER
 
-;0. § Ї §ў ­Ґ ­  Ї°Ґ¤Ёё­Ё ®Ў« ±І Ё ®ЎҐЄІ
+;0. запазване на предишни област и обект
      les     bx,[bp].dword1
      call    push2_inc	 ;  push(el,dom,el+1,dom+1)
 
@@ -1246,7 +1246,7 @@ read_mult:			;     read multiple  Rmulty_cod   =  24
      push    es
      push    bx 		;address of the cbb_dsc on stack's top
 
-;1. ­ ¬Ё° ­Ґ ­  ±«Ґ¤ў №  ®Ў« ±І 			  1111111
+;1. намиране на следваща област 			  1111111
      jmp     next_dom_2
 
 next_dom_:
@@ -1255,32 +1255,32 @@ next_dom_:
      mov     wrm_dsc.parm_y,ax
      mov     wrm_dsc.parm_y+2,dx
 
-;3. Ё§·Ё±«їў ­Ґ ­  ®І¬Ґ±Іў ­Ґ-®Ў« ±І
-;   Ё§Ї° № ­Ґ ­  ®І¬Ґ±Іў ­ҐІ® ў ЎіґҐ° 
+;3. изчисляване на отместване-област
+;   изпращане на отместването в буфера
      call    send_domain_num
 
-;4.  ­ ¬Ё° ­Ґ ­  ±«Ґ¤ў № Ґ«Ґ¬Ґ­І		444444
+;4.  намиране на следващ елемент		444444
 next_ele_:
-     mov     ax,7		; ўЁ¤ ­  Є° ·Є І  - ±«Ґ¤ў № Ґ«Ґ¬Ґ­І
-     call    step_funcz 	; Є° ·Є  ¤® ±«Ґ¤ў № Їє«Ґ­
+     mov     ax,7		; вид на крачката - следващ елемент
+     call    step_funcz 	; крачка до следващ пълен
      jc      some_error 	;
      mov     cx,ax
      and     cx,dx
      inc     cx
      je      next_dom_2
 
-;5.  Ї°®ўҐ°Є  §  ў «Ё¤­®±І ­  Ё­ІҐ°ў « 
-;     Є® ­Ґ Ґ ў «Ё¤Ґ­ - Ї°Ґµ®¤ Єє¬ І®·Є  1		  1111111
+;5.  проверка за валидност на интервала
+;    ако не е валиден - преход към точка 1		  1111111
      mov     bx,parm_y
      call    chk_endz
      jae     next_dom_2
 
-;6.  Ё§·Ё±«їў ­Ґ ­  ®І¬Ґ±Іў ­Ґ-Ґ«Ґ¬Ґ­І
-;    Ё§Ї° № ­Ґ ­  ®І¬Ґ±Іў ­ҐІ® ў ЎіґҐ° 
+;6.  изчисляване на отместване-елемент
+;    изпращане на отместването в буфера
      call    send_element_num
 
-;7.  ­ ¬Ё° ­Ґ ¤є«¦Ё­ І  ­  Ґ«Ґ¬Ґ­І
-;    Ё§Ї° № ­Ґ ­  ¤є«¦Ё­ І  ў ЎіґҐ° 
+;7.  намиране дължината на елемент
+;    изпращане на дължината в буфера
      call    getl
      jc      some_error
 
@@ -1288,7 +1288,7 @@ next_ele_:
      mov     elem_len+2,dx
      call    len2cbb
 
-;8.  Ё§Ї° № ­Ґ ­  ¤ ­­ЁІҐ ­  Ґ«Ґ¬Ґ­І  ў ЎіґҐ° 
+;8.  изпращане на данните на елемента в буфера
      les     bx,[bp].dword1
      push    es
      push    bx
@@ -1307,19 +1307,19 @@ next_ele_:
 ;    stosw
 ;    stosw
      jmp     next_ele_
-;		      - Ї°Ґµ®¤ Єє¬ І®·Є  4	444444
+;		      - преход към точка 4	444444
 
 next_dom_2:
-     mov     ax,3		; ўЁ¤ ­  Є° ·Є І  - ±«Ґ¤ў №  ®Ў« ±І
-     call    step_funcz 	; Є° ·Є  ¤® ±«Ґ¤ў № Їє«Ґ­
+     mov     ax,3		; вид на крачката - следваща област
+     call    step_funcz 	; крачка до следващ пълен
      jc      some_error 	;
      mov     cx,ax
      and     cx,dx
      inc     cx
      je      no_more_dom
 
-;2. Ї°®ўҐ°Є  §  ў «Ё¤­®±І ­  Ё­ІҐ°ў « 
-;     Є® ­Ґ Ґ ў «Ё¤Ґ­ - Є° © ­  Ї°®¶Ґ¤і° І 
+;2. проверка за валидност на интервала
+;    ако не е валиден - край на процедурата
      mov     bx,parm_x
      call    chk_endz
      jb      next_dom_
@@ -1381,7 +1381,7 @@ wh_len4_1:
 wh_len4:
      mov     al,0ffh	; flag four
      cmp     dl,4
-     jz      wh_len5	; Ї°Ё Ё§Їє«­Ґ­® і±«®ўЁҐ - ­Ґ Ґ ­®¬Ґ° ­  ®Ў« ±І
+     jz      wh_len5	; при изпълнено условие - не е номер на област
      mov     al,dl
      jmp     short  wh_len5
 
