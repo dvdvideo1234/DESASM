@@ -28,10 +28,10 @@ _shell:
      xor     bx,bx
      lds     si,[bp+8]
      mov     bl,[si]
-     lea     cx,[bx+4]  ; Ї°ЁЈ®Іўї­Ґ  ­  CX = ¤є«¦Ё­ І  + 4
-     and     cl,0feh    ; Ї®¤° ў­їў ­Ґ Ї® ·ҐІҐ­  ¤°Ґ±
-     sub     sp,cx      ; § ¤Ґ«ї­Ґ ­  ¬ї±І® ў ±ІҐЄ  §  Ї ° ¬ҐІ°ЁІҐ
-     lea     cx,[bx+1]  ; °Ґ «­  ¤є«¦Ё­  ­  Ї ° ¬ҐІ°ЁІҐ
+     lea     cx,[bx+4]  ; приготвяне  на CX = дължината + 4
+     and     cl,0feh    ; подравняване по четен адрес
+     sub     sp,cx      ; заделяне на място в стека за параметрите
+     lea     cx,[bx+1]  ; реална дължина на параметрите
      cld
      mov     ax,ss      ; copy line to stack
      mov     di,sp
@@ -138,12 +138,12 @@ quit_arm     endp
 savearm      proc       far
      pop      cx
      pop      dx
-     pop      ax        ; 1ўЁ Ї ° ¬ҐІє°
+     pop      ax        ; 1ви параметър
      pop      bx
-     sub      sp,4      ; Ї°®Їі±Є ­Ґ ­  Ї ° ¬ҐІє°
+     sub      sp,4      ; пропускане на параметър
      push     bx
-     push     ax        ; Ї ° ¬ҐІє°
-     sub      sp,4      ; Ї°®Їі±Є ­Ґ ­  Ї ° ¬ҐІє°
+     push     ax        ; параметър
+     sub      sp,4      ; пропускане на параметър
      push     dx
      push     cx
      mov      al,armst_cod
@@ -154,7 +154,7 @@ savearm      endp
 archstate    proc       far
      pop      cx
      pop      dx
-     sub      sp,8      ; Ї°®Їі±Є ­Ґ ­  ¤ў  Ї ° ¬ҐІє° 
+     sub      sp,8      ; пропускане на два параметъра
      push     dx
      push     cx
      mov      al,share_cod
